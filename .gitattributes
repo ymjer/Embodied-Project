@@ -1,5 +1,6 @@
 # Published fingerprints cover file bytes on every platform.
 models/**/*.pt binary
+models/**/*.npz binary
 models/**/*.json -text
 models/*.json -text
 configs/policies/*.json -text
@@ -7,6 +8,12 @@ configs/perception/control/*.json -text
 configs/training/receipts/*.json -text
 datasets/vision/**/*.npz filter=lfs diff=lfs merge=lfs -text
 outputs/evaluation/course-release-*/** -text
+outputs/tower/release/** -text
+outputs/evaluation/tower-gpu-20261208-*/** -text
+outputs/evaluation/tower-ablation-*/** -text
+outputs/tower/gpu-20261208/**/*.json -text
+outputs/tower/gpu-20261208/*.json -text
+outputs/tower/gpu-20261208/paired-layouts.tar filter=lfs diff=lfs merge=lfs -text
 assets/robots/so101/*.urdf -text
 assets/robots/so101/*.srdf -text
 assets/robots/so101/assets/*.stl binary

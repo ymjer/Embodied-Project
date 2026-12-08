@@ -16,7 +16,10 @@ function readings(fields) {
   return grid;
 }
 
-function positionRule(grid) {
+function positionRule(grid, region) {
+  if (region) return {label:"方块起始位置",mode:"按种子抽样",
+    value:`任务起始区内 X ${region[0][0]*100}–${region[1][0]*100}%、Y ${region[0][1]*100}–${region[1][1]*100}%`,
+    hint:"百分比为相对于任务起始区的两个水平坐标。"};
   const divided=grid?.some(n=>n>1);
   return {label:"方块起始位置",mode:"按种子抽样",value:divided ? "红块在 "+grid.join(" × ")+" 个分区内分别取样" : "在任务起始区内摆放",
     hint:"种子决定开局摆放。双块任务还会让两块保持间隔。布局分区只约束红块。"};
@@ -24,7 +27,7 @@ function positionRule(grid) {
 
 function reportFields(group) {
   const fields = effectFields(group.spec);
-  if (group.grid) fields.unshift(positionRule(group.grid));
+  if (group.grid) fields.unshift(positionRule(group.grid,group.spec.spawn_region));
   if (group.spec.camera_profile) {
     const cameras = new Map();
     for (const row of group.rows) {

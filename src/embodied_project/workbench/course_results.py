@@ -3,6 +3,21 @@ from embodied_project.experiments.runs import read_json, read_run
 from embodied_project.tasks import TASKS
 
 
+def paired_report(root, run):
+    source = run["request"].get("provenance", {})
+    if source.get("counterpart"):
+        return source["counterpart"]
+    condition = source.get("condition")
+    if condition not in ("normal", "strong"):
+        return None
+    index = read_json(root / "outputs/evaluation/index.json", {})
+    pair = index.get(source.get("task"), {})
+    current = pair.get(condition, {}).get("directory")
+    other = pair.get("strong" if condition == "normal" else "normal", {}).get("directory")
+    if current and other and run["id"] == "e~" + current:
+        return "e~" + other
+
+
 def example(row):
     return {"id": row["trajectory_id"], "frame": row["steps"]} if row else None
 

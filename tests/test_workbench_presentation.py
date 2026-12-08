@@ -12,10 +12,14 @@ def test_course_card_report_and_replay_agree():
     client = create_app().test_client()
     cards = client.get("/api/course").json["tasks"]
     directory = {r["id"]: r for r in client.get("/api/runs?scope=reports").json}
+    assert list(cards) == ["lift", "stack", "sort", "tower"]
     assert {k: (r["successes"], r["completed"]) for k, r in cards.items()} == {
-        "lift": (49, 50), "stack": (40, 50), "sort": (41, 50)}
+        "lift": (49, 50), "stack": (40, 50), "sort": (41, 50), "tower": (41, 50)}
     for task, card in cards.items():
         run = client.get("/api/runs/" + card["id"]).json
+        peer = run["paired_report"]
+        assert peer in directory and peer.endswith("-strong")
+        assert client.get("/api/runs/" + peer).json["paired_report"] == card["id"]
         policy = run["report_policies"][task]
         assert directory[card["id"]]["report_policies"][task] == policy
         assert all(r["actor_sha256"] == policy["sha256"] for r in run["episodes"])
@@ -47,4 +51,16 @@ def test_course_page_does_not_substitute_a_strong_or_archived_report(tmp_path):
                     ignore=shutil.ignore_patterns("trajectories"))
     index["lift"]["normal"] = strong
     (target / "index.json").write_text(json.dumps(index), encoding="utf8")
-    assert course_results(tmp_path)["tasks"] == {"lift": None, "stack": None, "sort": None}
+    assert course_results(tmp_path)["tasks"] == {"lift": None, "stack": None, "sort": None, "tower": None}
+
+
+def test_tower_base_and_feedback_candidate_have_distinct_recorded_methods():
+    actors = actor_provenance(PROJECT_ROOT)
+    folder = PROJECT_ROOT / "outputs/evaluation"
+    methods = {}
+    for role in ("base", "feedback"):
+        path = folder / f"tower-gpu-20261208-{role}" / "run.json"
+        job, = json.loads(path.read_bytes())["config"]["jobs"]
+        methods[role] = job_policy(job, {}, actors)
+    assert methods["base"]["sha256"] == methods["feedback"]["sha256"]
+    assert "动作搜索" in methods["base"]["label"] and "反馈候选" in methods["feedback"]["label"]

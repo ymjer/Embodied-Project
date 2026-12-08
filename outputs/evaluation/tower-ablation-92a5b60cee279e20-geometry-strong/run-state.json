@@ -1,0 +1,19 @@
+{
+  "state": "completed",
+  "pid": 30292,
+  "supports_stop": true,
+  "source_config": "D:\\Embodied-Project\\outputs\\evaluation\\tower-ablation-92a5b60cee279e20-geometry-strong\\run.json",
+  "workers": 3,
+  "cases_by_task": {
+    "tower": [
+      "strong_observation"
+    ]
+  },
+  "started_at": "2026-12-08T09:57:09.258521+00:00",
+  "ended_at": "2026-12-08T09:57:27.779915+00:00",
+  "planned": 50,
+  "pending": 0,
+  "completed": 50,
+  "errors": 0,
+  "interrupted": 0
+}

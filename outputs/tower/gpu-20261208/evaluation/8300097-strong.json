@@ -1,0 +1,26 @@
+{
+  "plan": "56414190ea639ce5de2adf316029b8af54bb43e64824942612e3477e47e3194e",
+  "seed": 8300097,
+  "domain": 1,
+  "base": {
+    "grip": true,
+    "lift": true,
+    "flight": false,
+    "success": false,
+    "steps": 211,
+    "reason": "lost_base_grip",
+    "choice": null
+  },
+  "feedback": {
+    "grip": true,
+    "lift": true,
+    "flight": false,
+    "success": false,
+    "steps": 211,
+    "reason": "lost_base_grip",
+    "choice": [
+      1,
+      4
+    ]
+  }
+}

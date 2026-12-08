@@ -18,8 +18,8 @@ def build_cube(scene, name, half, rendering):
     return entity, body
 
 
-def reset_cube(entity, body, xy, half, *, yaw_deg=0.0):
+def reset_cube(entity, body, xy, half, *, yaw_deg=0.0, support_height=0.0):
     half_angle = np.deg2rad(yaw_deg) / 2
-    entity.set_pose(sapien.Pose([*xy, half], [np.cos(half_angle), 0, 0, np.sin(half_angle)]))
+    entity.set_pose(sapien.Pose([*xy, support_height + half], [np.cos(half_angle), 0, 0, np.sin(half_angle)]))
     body.set_linear_velocity(np.zeros(3))
     body.set_angular_velocity(np.zeros(3))

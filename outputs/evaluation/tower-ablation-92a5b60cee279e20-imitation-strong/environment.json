@@ -1,0 +1,90 @@
+{
+  "commit": "d8f5bd0cb9776cfae81ba58570b11dc33addce0b",
+  "dirty": true,
+  "source_sha256": "e4ed944bea74abce0c89c06b8f0e12074ba6a5f9812e36d834334e927b9f7fd1",
+  "python": "3.11.15",
+  "system": "Windows",
+  "tasks": {
+    "tower": {
+      "gym_id": "SO101Tower-v0",
+      "course_benchmark": true,
+      "arms": [
+        "right"
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "joint_order": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll",
+        "gripper"
+      ],
+      "action_unit": "rad",
+      "target": "absolute_joint_position",
+      "task_defaults": {
+        "max_episode_steps": 700,
+        "success_hold_steps": 20,
+        "cube_half_size_m": 0.015,
+        "cube_initial_yaw_deg": 0.0,
+        "green_initial_yaw_deg": 0.0,
+        "reserve_rotated_footprint": false,
+        "right_arm_placement": {
+          "position_m": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "orientation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "lift_clearance_m": 0.03,
+        "max_lateral_shift_m": 0.02,
+        "minimum_toss_gap_m": 0.008
+      },
+      "simulation_defaults": {
+        "sim_hz": 240,
+        "control_hz": 20,
+        "image_width": 640,
+        "image_height": 480,
+        "front_camera_fov_y_deg": null,
+        "wrist_camera_fov_y_deg": 50.0,
+        "settle_steps": 24,
+        "enable_rendering": false,
+        "wrist_camera_profile": "eai",
+        "state_only": false
+      }
+    }
+  },
+  "policies": {
+    "tower_imitation": {
+      "training": "使用同一套视觉标定与逆运动学，加入从专家示范拟合的关节轨迹残差。",
+      "model": "在九段名义轨迹上叠加按塔位置选取的模仿修正。",
+      "id": "tower_imitation",
+      "label": "举塔 · 几何与模仿修正",
+      "tasks": [
+        "tower"
+      ],
+      "parameters": {
+        "artifact": {
+          "label": "共用定位与控制权重"
+        },
+        "sha256": {
+          "label": "权重 SHA-256"
+        }
+      },
+      "inputs": [],
+      "module": "embodied_project.evaluation.tower_controls",
+      "callable": "build_imitation",
+      "module_sha256": "c59d4ca57c5258149f4689ab7d20ad2d821fb102bf0035a963fcad1e011798ce",
+      "package_version": "0.2.0"
+    }
+  }
+}

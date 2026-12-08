@@ -15,7 +15,7 @@ from embodied_project.experiments.runs import list_runs, read_run, resolve_run
 from embodied_project.workspace import PROJECT_ROOT
 from . import library
 from .job_api import register_job_api
-from .course_results import course_results
+from .course_results import course_results, paired_report
 from .report_data import actor_provenance, report_directory, report_policies
 from .vocabulary import catalog
 
@@ -140,6 +140,7 @@ def create_app(root=PROJECT_ROOT):
     def get_detail(key):
         result = read_run(root, key)
         result["report_policies"] = report_policies(result["config"], result["environment"], actor_provenance(root))
+        result["paired_report"] = paired_report(root, result)
         if result["kind"] != "training" and result["state"] in {"running", "stopping"}:
             from embodied_project.replay import available_episodes
             folder = resolve_run(root, key)

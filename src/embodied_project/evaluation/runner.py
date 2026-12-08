@@ -5,11 +5,15 @@ from itertools import islice
 import json
 import multiprocessing
 from pathlib import Path
+from tempfile import mkdtemp
+from urllib.parse import quote
+import shutil
 
 import numpy as np
 import yaml
 
 from embodied_project.experiments.manifest import create_manifest, manifest
+from embodied_project.experiments.process import alive
 from embodied_project.policy import PolicyContext, policies
 from embodied_project.policy.observations import camera_observation, state_observation
 from embodied_project.sim.actuation import JointActuator
@@ -22,11 +26,13 @@ from .control import RunControl
 from embodied_project.sim.camera_effects import apply_mounts, image_observation
 from .sampling import scenario_seed, world_signature
 from .report import summarize
+from .results import records as published_records
 from .rollout import play_episode
 
 
 def _run_episode(ep, env, policy, frame_sink, stop_requested, *, observation_mode, on_demand, actuation_key):
     metrics = {}
+    milestones = getattr(getattr(env, "unwrapped", env), "episode_milestones", ())
     row = dict(ep, metrics=metrics, steps=0, status="error")
     robot = ep["perturbation"].get("robot", {})
     actuator = None
@@ -46,7 +52,8 @@ def _run_episode(ep, env, policy, frame_sink, stop_requested, *, observation_mod
                                           if k.endswith("position_m") or k == "cube_position_world_m"}
         for name, value in task_metrics.items():
             if np.isscalar(value):
-                metrics[name] = value.item() if isinstance(value, np.generic) else value
+                scalar = value.item() if isinstance(value, np.generic) else value
+                metrics[name] = (metrics.get(name, False) or scalar) if name in milestones else scalar
         if "cube_bottom_height_m" in metrics:
             height = metrics["cube_bottom_height_m"]
             metrics["max_cube_bottom_height_m"] = max(metrics.get("max_cube_bottom_height_m", height), height)
@@ -130,7 +137,8 @@ class EpisodeWorker:
             on_demand = policy_spec.on_demand and mode != "full" and not self.writer_factory
             rotated = any(case.get("scene") or "cube_yaw_deg" in case.get("randomization", {}) for case in job["cases"])
             with make_environment(job["task"], cameras=cameras, on_demand=on_demand, max_steps=job.get("max_steps"),
-                                  scene=effects.get("scene"), robot=effects.get("robot"), reserve_rotation=rotated) as env:
+                                  scene=effects.get("scene"), robot=effects.get("robot"), reserve_rotation=rotated,
+                                  **({"wrist_camera_profile": job["wrist_camera_profile"]} if "wrist_camera_profile" in job else {})) as env:
                 if cameras:
                     apply_mounts(env, effects.get("mounts", {}))
                 context = PolicyContext(job["task"], seed=ep["seed"], root=policy_root,
@@ -154,6 +162,8 @@ class EpisodeWorker:
                 row = _run_episode(ep, env, policy, sink, self.stop_requested, observation_mode=observation_mode,
                                    on_demand=on_demand, actuation_key=key)
                 row.update(evidence)
+                if parameters.get("sha256"):
+                    row["actor_sha256"] = parameters["sha256"]
         except Exception as exc:
             row["error"] = f"{type(exc).__name__}: {exc}"
         row.update(replay=None, trajectory=None, observation_source=observation_mode)
@@ -161,6 +171,9 @@ class EpisodeWorker:
             try:
                 row["replay"] = writer.finalize(ep["episode_id"])
                 row["trajectory"] = getattr(writer, "trace", None)
+                if self.writer_factory is None and row["status"] in ("success", "failure"):
+                    if not row["trajectory"] or not (self.output / row["trajectory"]).is_file():
+                        raise ValueError("Episode result has no recorded trajectory")
                 if mode == "full" and row["status"] != "error":
                     replay = row["replay"]
                     if not replay or replay["frames"] != row["steps"] + 1:
@@ -217,7 +230,7 @@ def _run_batch(batches, output, workers, writer_factory, control, root):
 
 
 def run_suite(config_path, *, output_dir=None, workers=1, writer_factory=None,
-              episode_id=None, cases=None, episode_ids=None, root=PROJECT_ROOT, title=""):
+              episode_id=None, cases=None, episode_ids=None, root=PROJECT_ROOT, title="", resume=False):
     if type(workers) is not int or workers < 1:
         raise ValueError("workers must be a positive integer")
     from_manifest = isinstance(config_path, dict)
@@ -229,13 +242,23 @@ def run_suite(config_path, *, output_dir=None, workers=1, writer_factory=None,
     reserved = ("resolved.yaml", "episodes.jsonl", "summary.json", "run-state.json", "environment.json", "replays", "trajectories")
     if manifest(output) is None:
         reserved += ("stop.request",)
-    if any((output / name).exists() for name in reserved):
+    restarting = resume and (output / "resolved.yaml").is_file()
+    selection = {"cases": cases} if cases else {"episode_ids": episode_ids or [episode_id]} if episode_ids or episode_id else {}
+    if restarting:
+        prior = manifest(output)
+        if not prior or prior.get("selection", {}) != selection or yaml.safe_load((output / "resolved.yaml").read_bytes()) != cfg:
+            raise ValueError("Cannot resume an evaluation with a different configuration or selection")
+        state_path = output / "run-state.json"
+        state = json.loads(state_path.read_bytes()) if state_path.is_file() else {}
+        if state.get("state") in ("running", "stopping") and alive(state.get("pid")):
+            raise ValueError("The evaluation worker is still running")
+    if not restarting and any((output / name).exists() for name in reserved):
         raise FileExistsError(f"Evaluation already exists at {output}")
-    with (output / "resolved.yaml").open("x", encoding="utf-8") as stream:
-        yaml.safe_dump(cfg, stream, sort_keys=False)
+    if not restarting:
+        with (output / "resolved.yaml").open("x", encoding="utf-8") as stream:
+            yaml.safe_dump(cfg, stream, sort_keys=False)
 
     if manifest(output) is None:
-        selection = {"cases": cases} if cases else {"episode_ids": episode_ids or [episode_id]} if episode_ids or episode_id else {}
         create_manifest(output, "evaluation", cfg, title=title, workers=workers, planned=planned, selection=selection)
 
     from embodied_project.workspace import provenance
@@ -253,17 +276,66 @@ def run_suite(config_path, *, output_dir=None, workers=1, writer_factory=None,
             by_task[job["task"]] = spec.components(job["task"], job["parameters"], policy_root)
     write_json(output / "environment.json", environment)
     records = []
+    remaining = batches
+    previous_replays = {}
+    if restarting:
+        planned_ids = {ep["episode_id"] for _, plan in batches for ep in plan}
+        modes = {job["task"]: job["recording"] for job, _ in batches}
+        completed = {}
+        for row in published_records(output / "episodes.jsonl"):
+            eid = row["episode_id"]
+            if eid not in planned_ids:
+                raise ValueError("Resume selection differs from the original report")
+            trace = row.get("trajectory")
+            replay = row.get("replay") or {}
+            full_ready = (modes[row["task"]] != "full" or (replay.get("frames") == row["steps"] + 1 and
+                          replay.get("path") and (output / replay["path"] / "scene.npz").is_file()))
+            if row["status"] in ("success", "failure") and trace and (output / trace).is_file() and full_ready:
+                completed[eid] = row
+        records = list(completed.values())
+        remaining = [(job, [ep for ep in plan if ep["episode_id"] not in completed]) for job, plan in batches]
+        # Full camera recordings cannot append frames from a different execution.
+        replay_root = (output / "replays").resolve()
+        for job, plan in remaining:
+            if job["recording"] != "full" or not replay_root.is_dir():
+                continue
+            for ep in plan:
+                eid = ep["episode_id"]
+                name = "ep-" + quote(eid, safe="")
+                folder = replay_root / name
+                prefix = ".incomplete-" + name + "."
+                backups = list(replay_root.glob(prefix + "*"))
+                if folder.is_dir() and folder.resolve().parent == replay_root:
+                    backup = Path(mkdtemp(prefix=prefix, dir=replay_root))
+                    folder.rename(backup / "recording")
+                    backups.append(backup)
+                if backups:
+                    previous_replays[eid] = backups
+        pending = output / "episodes.resume.tmp"
+        with pending.open("w", encoding="utf8", newline="\n") as stream:
+            for row in records:
+                stream.write(json.dumps(row, allow_nan=False) + "\n")
+        pending.replace(output / "episodes.jsonl")
+        (output / "summary.json").unlink(missing_ok=True)
+        (output / "stop.request").unlink(missing_ok=True)
     workers = min(workers, planned)
     cases_by_task = {job["task"]: list(dict.fromkeys(ep["case"] for ep in plan)) for job, plan in batches}
     source = output / "run.json" if from_manifest else config_path
     control = RunControl(output, planned, source, workers, cases_by_task)
+    if records:
+        control.state.update(completed=len(records), pending=planned-len(records))
+        control.publish()
     try:
-        with (output / "episodes.jsonl").open("x", encoding="utf-8") as stream:
-            for row in _run_batch(batches, output, workers, writer_factory, control, root):
+        with (output / "episodes.jsonl").open("a" if restarting else "x", encoding="utf-8") as stream:
+            for row in _run_batch(remaining, output, workers, writer_factory, control, root):
                 stream.write(json.dumps(row, allow_nan=False) + "\n")
                 stream.flush()
                 records.append(row)
                 control.record(row)
+                if row["status"] in ("success", "failure"):
+                    for backup in previous_replays.pop(row["episode_id"], ()):
+                        if backup.resolve().parent == (output / "replays").resolve() and not backup.is_symlink():
+                            shutil.rmtree(backup)
                 print(f"{len(records)}/{planned} {row['episode_id']} {row['status']} {row.get('error', '')}", flush=True)
         summary = summarize(records, planned)
         write_json(output / "summary.json", summary)

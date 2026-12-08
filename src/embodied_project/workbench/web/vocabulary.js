@@ -52,7 +52,7 @@ export const stateInfo = key => lookup(stateTerms,key);
 export const outcomeInfo = key => lookup(outcomeTerms,key);
 export const kindName = kind => ({evaluation:"策略评测", capture:"轨迹采集", training:"模型训练"})[kind] || printable(kind);
 export const reasonName = key => ({success:"达成任务", time_limit:"达到步数上限", terminated:"任务终止", user_stop:"手动中断",
-  error:"执行异常", interrupted:"已中断"})[key] || (key ? term("reasons",key).label : "");
+  error:"执行异常", interrupted:"已中断"})[key] || (key ? key.split(",").map(reason => term("reasons",reason).label).join("、") : "");
 export const formatCell = cell => Array.isArray(cell) ? "区域 " + cell.join(", ") : "";
 const cameras = {front:"前视相机", right_wrist:"右腕相机", left_wrist:"左腕相机", wrist:"腕部相机"};
 export const cameraName = camera => cameras[camera] || printable(camera);

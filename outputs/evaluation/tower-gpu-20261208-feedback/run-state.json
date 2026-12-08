@@ -1,0 +1,21 @@
+{
+  "state": "completed",
+  "pid": 43948,
+  "supports_stop": true,
+  "source_config": "D:\\Embodied-Project\\outputs\\evaluation\\tower-gpu-20261208-feedback\\run.json",
+  "workers": 2,
+  "cases_by_task": {
+    "tower": [
+      "normal",
+      "strong",
+      "strong_near"
+    ]
+  },
+  "started_at": "2026-12-08T07:44:29.369262+00:00",
+  "ended_at": "2026-12-08T08:17:55.802573+00:00",
+  "planned": 1536,
+  "pending": 0,
+  "completed": 1536,
+  "errors": 0,
+  "interrupted": 0
+}

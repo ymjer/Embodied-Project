@@ -7,7 +7,8 @@ from .envs import SCENES
 from .settings import SimulationConfig, SO101Config
 
 
-def make_environment(task, *, cameras=False, max_steps=None, scene=None, robot=None, reserve_rotation=False, on_demand=False):
+def make_environment(task, *, cameras=False, max_steps=None, scene=None, robot=None, reserve_rotation=False, on_demand=False,
+                     wrist_camera_profile=None):
     if on_demand and not cameras:
         raise ValueError("On-demand RGB needs cameras")
     overrides = dict(scene or {})
@@ -17,7 +18,8 @@ def make_environment(task, *, cameras=False, max_steps=None, scene=None, robot=N
         overrides["reserve_rotated_footprint"] = True
     robot_config = SO101Config(initial_qpos=tuple(robot["initial_qpos_rad"])) if robot and "initial_qpos_rad" in robot else None
     return gym.make(TASKS[task].gym_id, robot_config=robot_config,
-                    sim_config=SimulationConfig(enable_rendering=cameras, state_only=on_demand or not cameras),
+                    sim_config=SimulationConfig(enable_rendering=cameras, state_only=on_demand or not cameras,
+                                                **({"wrist_camera_profile": wrist_camera_profile} if wrist_camera_profile else {})),
                     render_mode="rgb_array" if on_demand else None,
                     task_config=SCENES[task].config_type(**overrides))
 

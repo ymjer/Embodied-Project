@@ -9,7 +9,6 @@ import gc
 import json
 from multiprocessing import get_context
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from time import monotonic
 
 import cv2
@@ -28,22 +27,11 @@ from embodied_project.data.contact_segments import contact_segments, data_finger
 from embodied_project.training.imitation.features import pack, source_location
 from embodied_project.policy.local.network import ACTION_LIMITS as AUX_LIMITS
 from embodied_project.tasks import TASKS
-from embodied_project.workspace import PROJECT_ROOT, write_json
+from embodied_project.workspace import PROJECT_ROOT, atomic_npz, write_json
 import embodied_project.controllers.stage_feedback as stage_control
 import embodied_project.policy.contact.policy as policy
 import embodied_project.training.imitation.expert as teacher
 from embodied_project.perception.wrist.sensor import CONTROL_FORMAT, MetricSensor
-
-
-def atomic_npz(path, arrays):
-    with NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False) as stream:
-        temporary = Path(stream.name)
-    try:
-        with temporary.open("wb") as stream:
-            np.savez_compressed(stream, **arrays)
-        temporary.replace(path)
-    finally:
-        temporary.unlink(missing_ok=True)
 
 
 def real_controls(data, episode, calibration):

@@ -9,13 +9,17 @@ def actor_provenance(root):
 
 def job_policy(job, recorded, actors, actor_sha=None):
     controller = job["controller"]
-    sha = actor_sha or job.get("parameters", {}).get("sha256")
+    parameters = job.get("parameters", {})
+    sha = actor_sha or parameters.get("sha256")
     policy = {"label": controller, **recorded.get(controller, {}), "id": controller}
     if sha:
         policy["sha256"] = sha
     entry = actors.get(sha, {})
     if entry.get("task") == job["task"] and entry.get("controller") == controller:
-        policy.update({k: entry[k] for k in ("label", "model", "training")})
+        for method in [*entry.get("variants", []), entry]:
+            if all(parameters.get(k) == v for k, v in method.get("when", {}).items()):
+                policy.update({k: method[k] for k in ("label", "model", "training")})
+                break
     return policy
 
 

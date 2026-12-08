@@ -91,7 +91,8 @@ class KeyboardWindow:
         if self.task_id == "lift":
             detail = f"方块底高 {100 * self.metrics['cube_bottom_height_m']:.1f} / {100 * task.lift_clearance_m:g} cm"
         elif self.task_id == "tower":
-            stages = {"base": "绿块放入中央格", "stack": "中央格叠红块", "pick": "侧夹底块", "hold": "原地举塔保持"}
+            stages = {"pick": "侧夹绿块", "hold": "原地举稳",
+                      "ready": "准备上颠", "flight": "红块腾空", "catch": "接住并保持", "failed": "颠接失败 · R 重置"}
             detail = f"{stages[self.metrics['stage']]}　塔底离桌 {100 * self.metrics['clearance_m']:.1f} cm"
         elif self.task_id == "stack":
             detail = f"红叠绿　中心偏差 {100 * self.metrics['center_offset_m']:.1f} cm"

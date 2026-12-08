@@ -10,12 +10,13 @@ def verify_job(job, root, *, verify_assets=True):
     ref = job["frozen_release"]
     item = data["tasks"][job["task"]]
     options = job.get("parameters", {})
-    references = ({"manifest": data["source_manifest"], "sha256": data["source_release"]},
-                  {"manifest": "models/release.json", "sha256": digest(Path(root) / "models/release.json")})
+    references = [{"manifest": "models/release.json", "sha256": digest(Path(root) / "models/release.json")}]
+    references.extend({"manifest": previous["manifest"], "sha256": previous["sha256"]}
+                      for previous in data["previous_releases"] if job["task"] in previous["tasks"])
     if (ref not in references
             or job["controller"] != item["controller"] or options.get("sha256") != item["sha256"]
             or asset_path(root, options.get("artifact", "")) != Path(root) / item["actor"]
-            or options.get("feedback", {}) != item["controls"]["feedback"]
+            or options.get("feedback") != item["controls"].get("feedback")
             or options.get("retry_monitor_sha256") != item["controls"].get("retry_monitor_sha256")
             or "bundle" in options):
         raise ValueError("Policy parameters differ from the published release")
@@ -35,7 +36,9 @@ def get_policy(task, calibration, device="cpu", *, root=PROJECT_ROOT):
     item = data["tasks"][task]
     verify_files(root, {k: data["files"][k] for k in [*item["assets"], item["actor"]]})
     spec = policies(root)[item["controller"]]
-    options = dict(artifact=item["actor"], sha256=item["sha256"], device=device, **item["controls"])
+    options = dict(artifact=item["actor"], sha256=item["sha256"], **item["controls"])
+    if "device" in spec.schema:
+        options["device"] = device
     control = spec.build(PolicyContext(task, root=Path(root)), spec.configure(task, options, root))
     layout = TASKS[task]
     return CoursePolicy(layout, DevicePredictor(layout, control, JointCalibration.from_file(calibration, layout)))

@@ -1,0 +1,2164 @@
+{
+  "plan": "778d648ed3135d3a8dd2f515bb742756e0f26e09c54674d7a60c6b9b0cd98a07",
+  "checkpoint": "a3825d858110b2c56f12b75498a7086b0d5ed0e80d207144af610d71ed7b46d0",
+  "samples": [
+    "b0dc15c6963920c0ef8d5efc96baa17d087e9e47e0c99097c8c9eb46e5c950e9",
+    "5ebb11d559c55b48857cfdf1e1ac9a41768b27a606101618f3fbbe3ed7f3ff2a"
+  ],
+  "sampling_plan": "778d648ed3135d3a8dd2f515bb742756e0f26e09c54674d7a60c6b9b0cd98a07",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "device": "cuda",
+  "torch_version": "2.7.0a0+7c8ec84dab.nv25.03",
+  "margins": [
+    0.0,
+    0.0
+  ],
+  "stages": {
+    "1": {
+      "train_layouts": 576,
+      "validation_layouts": 285,
+      "selected_epoch": 28,
+      "history": [
+        {
+          "epoch": 1,
+          "train_mse": 0.1940432240565618,
+          "validation_mse": 0.16344594955444336,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "train_mse": 0.1874119755294588,
+          "validation_mse": 0.15506133437156677,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "train_mse": 0.1728709919585122,
+          "validation_mse": 0.14306558668613434,
+          "margin": 0.05,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 2
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 86,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 5
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 12
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "train_mse": 0.1572386903895272,
+          "validation_mse": 0.13183997571468353,
+          "margin": 0.05,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 2
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 86,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 7
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 8
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "train_mse": 0.14501613130172095,
+          "validation_mse": 0.11849172413349152,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "train_mse": 0.13751761284139422,
+          "validation_mse": 0.11363937705755234,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "train_mse": 0.13166920095682144,
+          "validation_mse": 0.10950852185487747,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            }
+          }
+        },
+        {
+          "epoch": 8,
+          "train_mse": 0.1277734206782447,
+          "validation_mse": 0.1090657040476799,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            }
+          }
+        },
+        {
+          "epoch": 9,
+          "train_mse": 0.12593110154072443,
+          "validation_mse": 0.10790116339921951,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            }
+          }
+        },
+        {
+          "epoch": 10,
+          "train_mse": 0.1236411982940303,
+          "validation_mse": 0.10860972106456757,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 0
+            }
+          }
+        },
+        {
+          "epoch": 11,
+          "train_mse": 0.12203775511847602,
+          "validation_mse": 0.10719800740480423,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 57
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 3,
+              "lost": 3,
+              "interventions": 67
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 40
+            }
+          }
+        },
+        {
+          "epoch": 12,
+          "train_mse": 0.12058535880512661,
+          "validation_mse": 0.1072738915681839,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 2,
+              "lost": 0,
+              "interventions": 73
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 4,
+              "lost": 4,
+              "interventions": 84
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 54
+            }
+          }
+        },
+        {
+          "epoch": 13,
+          "train_mse": 0.11957781347963545,
+          "validation_mse": 0.10657384991645813,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 3,
+              "lost": 1,
+              "interventions": 69
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 3,
+              "lost": 3,
+              "interventions": 74
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 41
+            }
+          }
+        },
+        {
+          "epoch": 14,
+          "train_mse": 0.11826980941825443,
+          "validation_mse": 0.10737764090299606,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 2,
+              "lost": 0,
+              "interventions": 78
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 4,
+              "lost": 4,
+              "interventions": 83
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 55
+            }
+          }
+        },
+        {
+          "epoch": 15,
+          "train_mse": 0.11725748661491606,
+          "validation_mse": 0.10666174441576004,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 91,
+              "gained": 2,
+              "lost": 1,
+              "interventions": 84
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 86,
+              "gained": 4,
+              "lost": 3,
+              "interventions": 84
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 56
+            }
+          }
+        },
+        {
+          "epoch": 16,
+          "train_mse": 0.11639043440421422,
+          "validation_mse": 0.10656595230102539,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 91,
+              "gained": 2,
+              "lost": 1,
+              "interventions": 66
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 86,
+              "gained": 4,
+              "lost": 3,
+              "interventions": 73
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 43
+            }
+          }
+        },
+        {
+          "epoch": 17,
+          "train_mse": 0.11550038307905197,
+          "validation_mse": 0.10670554637908936,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 2,
+              "lost": 0,
+              "interventions": 63
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 86,
+              "gained": 4,
+              "lost": 3,
+              "interventions": 71
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 41
+            }
+          }
+        },
+        {
+          "epoch": 18,
+          "train_mse": 0.11435333556599087,
+          "validation_mse": 0.10681796073913574,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 2,
+              "lost": 0,
+              "interventions": 57
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 3,
+              "lost": 3,
+              "interventions": 65
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 42
+            }
+          }
+        },
+        {
+          "epoch": 19,
+          "train_mse": 0.11344853705830044,
+          "validation_mse": 0.10643386840820312,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 94,
+              "gained": 4,
+              "lost": 0,
+              "interventions": 70
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 3,
+              "lost": 3,
+              "interventions": 75
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 44
+            }
+          }
+        },
+        {
+          "epoch": 20,
+          "train_mse": 0.1122251624862353,
+          "validation_mse": 0.10686863958835602,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 2,
+              "lost": 0,
+              "interventions": 59
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 3,
+              "lost": 3,
+              "interventions": 68
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 48
+            }
+          }
+        },
+        {
+          "epoch": 21,
+          "train_mse": 0.11121467252572377,
+          "validation_mse": 0.10698023438453674,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 2,
+              "lost": 0,
+              "interventions": 56
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 3,
+              "lost": 3,
+              "interventions": 66
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 22,
+          "train_mse": 0.11026923855145772,
+          "validation_mse": 0.10691601037979126,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 73
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 86,
+              "gained": 4,
+              "lost": 3,
+              "interventions": 72
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 52
+            }
+          }
+        },
+        {
+          "epoch": 23,
+          "train_mse": 0.10958246307240592,
+          "validation_mse": 0.10767976194620132,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 2,
+              "lost": 0,
+              "interventions": 48
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 3,
+              "lost": 3,
+              "interventions": 61
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 41
+            }
+          }
+        },
+        {
+          "epoch": 24,
+          "train_mse": 0.1079885181453493,
+          "validation_mse": 0.10833954066038132,
+          "margin": 0.05,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 91,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 30
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 88,
+              "gained": 4,
+              "lost": 1,
+              "interventions": 42
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 20
+            }
+          }
+        },
+        {
+          "epoch": 25,
+          "train_mse": 0.10692965653207567,
+          "validation_mse": 0.10835104435682297,
+          "margin": 0.05,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 2,
+              "lost": 0,
+              "interventions": 30
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 3,
+              "lost": 1,
+              "interventions": 34
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 19
+            }
+          }
+        },
+        {
+          "epoch": 26,
+          "train_mse": 0.10567147533098857,
+          "validation_mse": 0.10997964441776276,
+          "margin": 0.05,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 0,
+              "lost": 0,
+              "interventions": 21
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 88,
+              "gained": 4,
+              "lost": 1,
+              "interventions": 36
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 20
+            }
+          }
+        },
+        {
+          "epoch": 27,
+          "train_mse": 0.10483968671825197,
+          "validation_mse": 0.1099134311079979,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 70
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 4,
+              "lost": 4,
+              "interventions": 68
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 53
+            }
+          }
+        },
+        {
+          "epoch": 28,
+          "train_mse": 0.1032453469104237,
+          "validation_mse": 0.1102500706911087,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 29,
+          "train_mse": 0.10243998385137981,
+          "validation_mse": 0.1114647164940834,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 3,
+              "lost": 1,
+              "interventions": 65
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 3,
+              "lost": 3,
+              "interventions": 66
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 1,
+              "lost": 1,
+              "interventions": 45
+            }
+          }
+        },
+        {
+          "epoch": 30,
+          "train_mse": 0.10125502861208385,
+          "validation_mse": 0.11150704324245453,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 92,
+              "gained": 3,
+              "lost": 1,
+              "interventions": 61
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 85,
+              "gained": 3,
+              "lost": 3,
+              "interventions": 65
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 1,
+              "lost": 1,
+              "interventions": 48
+            }
+          }
+        },
+        {
+          "epoch": 31,
+          "train_mse": 0.09981326510508855,
+          "validation_mse": 0.1126570850610733,
+          "margin": 0.05,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 90,
+              "gained": 1,
+              "lost": 1,
+              "interventions": 41
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 3,
+              "lost": 1,
+              "interventions": 46
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 1,
+              "lost": 1,
+              "interventions": 26
+            }
+          }
+        },
+        {
+          "epoch": 32,
+          "train_mse": 0.09949655168586308,
+          "validation_mse": 0.11285889148712158,
+          "margin": 0.05,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 91,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 27
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 86,
+              "gained": 2,
+              "lost": 1,
+              "interventions": 42
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 48,
+              "gained": 1,
+              "lost": 1,
+              "interventions": 22
+            }
+          }
+        }
+      ]
+    },
+    "0": {
+      "train_layouts": 598,
+      "validation_layouts": 290,
+      "selected_epoch": 12,
+      "history": [
+        {
+          "epoch": 1,
+          "train_mse": 0.1800542103008283,
+          "validation_mse": 0.14848847687244415,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "train_mse": 0.17251994179244026,
+          "validation_mse": 0.13757935166358948,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "train_mse": 0.1566174663229531,
+          "validation_mse": 0.1219230368733406,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 4,
+          "train_mse": 0.1361033275324764,
+          "validation_mse": 0.11039123684167862,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 5,
+          "train_mse": 0.12609372831208251,
+          "validation_mse": 0.10437685996294022,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 6,
+          "train_mse": 0.11960009438138343,
+          "validation_mse": 0.09895661473274231,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 7,
+          "train_mse": 0.11584529470041843,
+          "validation_mse": 0.0966387540102005,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 8,
+          "train_mse": 0.11301841315218437,
+          "validation_mse": 0.09447647631168365,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 5,
+              "lost": 2,
+              "interventions": 77
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 89,
+              "gained": 5,
+              "lost": 1,
+              "interventions": 69
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 52
+            }
+          }
+        },
+        {
+          "epoch": 9,
+          "train_mse": 0.11063931712936798,
+          "validation_mse": 0.09229253232479095,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 94,
+              "gained": 5,
+              "lost": 1,
+              "interventions": 75
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 66
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 53
+            }
+          }
+        },
+        {
+          "epoch": 10,
+          "train_mse": 0.10886477659079542,
+          "validation_mse": 0.09275256842374802,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 94,
+              "gained": 5,
+              "lost": 1,
+              "interventions": 76
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 88,
+              "gained": 5,
+              "lost": 2,
+              "interventions": 70
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 55
+            }
+          }
+        },
+        {
+          "epoch": 11,
+          "train_mse": 0.1070469415257607,
+          "validation_mse": 0.0911833792924881,
+          "margin": 0.05,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 94,
+              "gained": 5,
+              "lost": 1,
+              "interventions": 67
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 48
+            }
+          }
+        },
+        {
+          "epoch": 12,
+          "train_mse": 0.10562945608311274,
+          "validation_mse": 0.09082207828760147,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 94,
+              "gained": 5,
+              "lost": 1,
+              "interventions": 81
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 89,
+              "gained": 5,
+              "lost": 1,
+              "interventions": 71
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 59
+            }
+          }
+        },
+        {
+          "epoch": 13,
+          "train_mse": 0.10469607236393319,
+          "validation_mse": 0.08986558765172958,
+          "margin": 0.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 5,
+              "lost": 2,
+              "interventions": 81
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 89,
+              "gained": 5,
+              "lost": 1,
+              "interventions": 71
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 56
+            }
+          }
+        },
+        {
+          "epoch": 14,
+          "train_mse": 0.10321334089124481,
+          "validation_mse": 0.09037132561206818,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 15,
+          "train_mse": 0.10180290459490142,
+          "validation_mse": 0.09059449285268784,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 16,
+          "train_mse": 0.10098038241267204,
+          "validation_mse": 0.09040269255638123,
+          "margin": 0.2,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 94,
+              "gained": 4,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 17,
+          "train_mse": 0.0999684258797097,
+          "validation_mse": 0.08945229649543762,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 18,
+          "train_mse": 0.09938134315320879,
+          "validation_mse": 0.08945927768945694,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 19,
+          "train_mse": 0.09803140604476067,
+          "validation_mse": 0.08985479921102524,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 20,
+          "train_mse": 0.0974277957626011,
+          "validation_mse": 0.0911373570561409,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 21,
+          "train_mse": 0.09626648612445014,
+          "validation_mse": 0.0888519436120987,
+          "margin": 0.1,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 94,
+              "gained": 4,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 65
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 49
+            }
+          }
+        },
+        {
+          "epoch": 22,
+          "train_mse": 0.09553321558097533,
+          "validation_mse": 0.08993279933929443,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 23,
+          "train_mse": 0.09428429584264955,
+          "validation_mse": 0.09035797417163849,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 24,
+          "train_mse": 0.09355288106063536,
+          "validation_mse": 0.09012997150421143,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 25,
+          "train_mse": 0.09229757250551396,
+          "validation_mse": 0.09026987850666046,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 26,
+          "train_mse": 0.09160521222795531,
+          "validation_mse": 0.09171578288078308,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 27,
+          "train_mse": 0.09116734198004904,
+          "validation_mse": 0.09023942798376083,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 28,
+          "train_mse": 0.09024720215378797,
+          "validation_mse": 0.09150911867618561,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 29,
+          "train_mse": 0.0887153479317359,
+          "validation_mse": 0.09304879605770111,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 30,
+          "train_mse": 0.08792771947224404,
+          "validation_mse": 0.09183089435100555,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 31,
+          "train_mse": 0.08719318693995874,
+          "validation_mse": 0.09312906116247177,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        },
+        {
+          "epoch": 32,
+          "train_mse": 0.08616307661884205,
+          "validation_mse": 0.0940861776471138,
+          "margin": 1.0,
+          "validation": {
+            "normal": {
+              "layouts": 112,
+              "base": 90,
+              "success": 93,
+              "gained": 3,
+              "lost": 0,
+              "interventions": 64
+            },
+            "strong": {
+              "layouts": 107,
+              "base": 85,
+              "success": 87,
+              "gained": 4,
+              "lost": 2,
+              "interventions": 64
+            },
+            "strong_near": {
+              "layouts": 104,
+              "base": 48,
+              "success": 49,
+              "gained": 1,
+              "lost": 0,
+              "interventions": 47
+            }
+          }
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "train": {
+      "normal": {
+        "layouts": 512,
+        "replay_mismatches": 58,
+        "rollouts": 4408,
+        "steps": 1036773,
+        "reached": [
+          433,
+          427
+        ],
+        "base": 365,
+        "rescuable": 26,
+        "harm_possible": 226
+      },
+      "strong": {
+        "layouts": 512,
+        "replay_mismatches": 66,
+        "rollouts": 4428,
+        "steps": 1068119,
+        "reached": [
+          426,
+          421
+        ],
+        "base": 346,
+        "rescuable": 30,
+        "harm_possible": 228
+      },
+      "strong_near": {
+        "layouts": 512,
+        "replay_mismatches": 99,
+        "rollouts": 3860,
+        "steps": 853544,
+        "reached": [
+          330,
+          314
+        ],
+        "base": 178,
+        "rescuable": 32,
+        "harm_possible": 154
+      }
+    },
+    "validation": {
+      "normal": {
+        "layouts": 128,
+        "replay_mismatches": 16,
+        "rollouts": 1100,
+        "steps": 264367,
+        "reached": [
+          106,
+          105
+        ],
+        "base": 90,
+        "rescuable": 8,
+        "harm_possible": 47
+      },
+      "strong": {
+        "layouts": 128,
+        "replay_mismatches": 21,
+        "rollouts": 1116,
+        "steps": 265588,
+        "reached": [
+          103,
+          102
+        ],
+        "base": 85,
+        "rescuable": 6,
+        "harm_possible": 47
+      },
+      "strong_near": {
+        "layouts": 128,
+        "replay_mismatches": 24,
+        "rollouts": 952,
+        "steps": 223757,
+        "reached": [
+          81,
+          78
+        ],
+        "base": 48,
+        "rescuable": 2,
+        "harm_possible": 41
+      }
+    }
+  }
+}

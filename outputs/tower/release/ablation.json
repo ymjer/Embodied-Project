@@ -1,0 +1,168 @@
+{
+  "normal": {
+    "methods": {
+      "geometry": {
+        "report": "e~tower-ablation-92a5b60cee279e20-geometry-normal",
+        "layouts": 50,
+        "grip": 49,
+        "lift": 44,
+        "flight": 40,
+        "success": 33,
+        "median_steps": 245.0,
+        "median_success_steps": 246.0,
+        "failures": {
+          "red_contact": 3,
+          "time_limit": 1,
+          "lost_catch": 5,
+          "lateral_shift": 5,
+          "broken_stack": 3
+        }
+      },
+      "imitation": {
+        "report": "e~tower-ablation-92a5b60cee279e20-imitation-normal",
+        "layouts": 50,
+        "grip": 49,
+        "lift": 45,
+        "flight": 40,
+        "success": 35,
+        "median_steps": 241.0,
+        "median_success_steps": 242.0,
+        "failures": {
+          "lateral_shift": 3,
+          "red_contact": 4,
+          "lost_catch": 1,
+          "lost_base_grip": 4,
+          "broken_stack": 3
+        }
+      },
+      "release": {
+        "report": "e~course-release-92a5b60cee279e20-tower-normal",
+        "layouts": 50,
+        "grip": 49,
+        "lift": 49,
+        "flight": 45,
+        "success": 41,
+        "median_steps": 241.0,
+        "median_success_steps": 242.0,
+        "failures": {
+          "lost_base_grip": 4,
+          "lost_catch": 2,
+          "insufficient_clearance": 1,
+          "broken_stack": 1,
+          "red_contact": 1
+        }
+      }
+    },
+    "contrasts": {
+      "imitation_minus_geometry": {
+        "gained": 7,
+        "lost": 5,
+        "difference_pp": 4.0,
+        "paired_ci95_pp": [
+          -10.0,
+          18.0
+        ]
+      },
+      "release_minus_geometry": {
+        "gained": 13,
+        "lost": 5,
+        "difference_pp": 16.0,
+        "paired_ci95_pp": [
+          0.0,
+          32.0
+        ]
+      },
+      "release_minus_imitation": {
+        "gained": 9,
+        "lost": 3,
+        "difference_pp": 12.0,
+        "paired_ci95_pp": [
+          0.0,
+          26.0
+        ]
+      }
+    }
+  },
+  "strong": {
+    "methods": {
+      "geometry": {
+        "report": "e~tower-ablation-92a5b60cee279e20-geometry-strong",
+        "layouts": 50,
+        "grip": 49,
+        "lift": 44,
+        "flight": 39,
+        "success": 29,
+        "median_steps": 242.0,
+        "median_success_steps": 246.0,
+        "failures": {
+          "broken_stack": 4,
+          "lost_catch": 7,
+          "lost_base_grip": 2,
+          "red_contact": 3,
+          "time_limit": 1,
+          "lateral_shift": 4
+        }
+      },
+      "imitation": {
+        "report": "e~tower-ablation-92a5b60cee279e20-imitation-strong",
+        "layouts": 50,
+        "grip": 49,
+        "lift": 44,
+        "flight": 38,
+        "success": 34,
+        "median_steps": 241.0,
+        "median_success_steps": 242.0,
+        "failures": {
+          "broken_stack": 4,
+          "lost_catch": 3,
+          "lateral_shift": 5,
+          "red_contact": 2,
+          "lost_base_grip": 2
+        }
+      },
+      "release": {
+        "report": "e~course-release-92a5b60cee279e20-tower-strong",
+        "layouts": 50,
+        "grip": 49,
+        "lift": 48,
+        "flight": 48,
+        "success": 44,
+        "median_steps": 241.5,
+        "median_success_steps": 242.0,
+        "failures": {
+          "lost_catch": 4,
+          "broken_stack": 2
+        }
+      }
+    },
+    "contrasts": {
+      "imitation_minus_geometry": {
+        "gained": 9,
+        "lost": 4,
+        "difference_pp": 10.0,
+        "paired_ci95_pp": [
+          -4.0,
+          24.0
+        ]
+      },
+      "release_minus_geometry": {
+        "gained": 19,
+        "lost": 4,
+        "difference_pp": 30.0,
+        "paired_ci95_pp": [
+          14.0,
+          46.0
+        ]
+      },
+      "release_minus_imitation": {
+        "gained": 11,
+        "lost": 1,
+        "difference_pp": 20.0,
+        "paired_ci95_pp": [
+          8.0,
+          32.0
+        ]
+      }
+    }
+  }
+}

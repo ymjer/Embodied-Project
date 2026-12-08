@@ -29,7 +29,9 @@ def test_region_layout_is_paired_and_legal(task):
         key = "cube_position_world_m" if task == "lift" else "red_position_m"
         np.testing.assert_allclose(m[key], second["task_metrics"][key], atol=1e-6)
         assert m[key][0] >= 0.144 + 0.015 + 0.7 * (0.308 - 0.144 - 0.03)
-        if "green_position_m" in m:
+        if task == "tower":
+            np.testing.assert_allclose(m[key] - m["green_position_m"], [0, 0, 0.03], atol=1e-4)
+        elif "green_position_m" in m:
             separation = np.abs(m[key][:2] - m["green_position_m"][:2])
             assert max(separation) > 0.032
 
@@ -38,6 +40,19 @@ def paired_lift_job():
     from embodied_project.evaluation.config import configure_suite
     cases = [dict(name="baseline"), dict(name="cube_yaw_30", scene={"cube_initial_yaw_deg": 30})]
     return configure_suite({"jobs": [dict(task="lift", controller="hold", grid=[2, 2], seeds=[0], cases=cases)]})["jobs"][0]
+
+
+def test_tower_policy_accepts_the_paired_course_camera_profiles():
+    from embodied_project.evaluation.config import configure_suite, episodes
+
+    cases = [dict(name="baseline", camera_profile="native_course_rgb_nominal_v1"),
+             dict(name="strong_observation", camera_profile="native_course_rgb_full_v1")]
+    job = configure_suite({"jobs": [dict(task="tower", controller="tower_rl",
+                                        grid=[1, 1], seeds=[13], cases=cases)]})["jobs"][0]
+    normal, strong = episodes(job)
+    assert normal["layout_id"] == strong["layout_id"]
+    assert not normal["perturbation"]["mounts"]
+    assert "front" in strong["perturbation"]["mounts"]
 
 
 def test_recipe_pairs_cases_and_rejects_inactive_view(tmp_path):

@@ -32,5 +32,5 @@ TASKS = {layout.task: layout for layout in (
     TaskLayout("lift", ("right",)),
     TaskLayout("stack", ("right",)),
     TaskLayout("sort", ("left", "right")),
-    TaskLayout("tower", ("right",), course_benchmark=False),
+    TaskLayout("tower", ("right",)),
 )}

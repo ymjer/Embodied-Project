@@ -18,6 +18,20 @@ def new_run_path(parent: Path) -> Path:
     return parent / (datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8])
 
 
+def atomic_npz(path: Path, arrays, *, compressed=True):
+    import numpy as np
+
+    with NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False) as stream:
+        pending = Path(stream.name)
+    try:
+        with pending.open("wb") as stream:
+            save = np.savez_compressed if compressed else np.savez
+            save(stream, **arrays)
+        pending.replace(path)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
 def write_json(path: Path, data) -> None:
     with NamedTemporaryFile("w", dir=path.parent, encoding="utf-8", newline="\n", suffix=".tmp", delete=False) as stream:
         pending = Path(stream.name)

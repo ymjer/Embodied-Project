@@ -30,7 +30,12 @@ def _cases(cases, task, default_noise_std_rad):
     if not cases:
         raise ValueError("Each job needs at least one test condition")
     for case in cases:
-        _keys(case, {"name", "label", "description", "randomization", "mounts", "images", "scene", "robot","camera_profile"})
+        _keys(case, {"name", "label", "description", "randomization", "mounts", "images", "scene", "robot","camera_profile","spawn_region"})
+        if "spawn_region" in case:
+            bounds = np.asarray(case["spawn_region"])
+            if (bounds.shape != (2, 2) or bounds.dtype.kind not in "fiu" or not np.isfinite(bounds).all()
+                    or np.any(bounds[0] < 0) or np.any(bounds[1] > 1) or np.any(bounds[0] >= bounds[1])):
+                raise ValueError("spawn_region must be an ordered rectangle in the unit square")
         for key, limit in (("label", 100), ("description", 1000)):
             if key in case and (not isinstance(case[key], str) or not case[key].strip() or len(case[key]) > limit):
                 raise ValueError(f"Invalid condition {key}")
@@ -44,7 +49,7 @@ def _cases(cases, task, default_noise_std_rad):
         _keys(robot, {"initial_qpos_rad", "action_bias_rad", "action_noise_std_rad"})
         profile = case.get("camera_profile")
         if "camera_profile" in case:
-            if not isinstance(profile,str) or profile not in NATIVE_CAMERA_PROFILES or task not in ("lift","stack","sort"):
+            if not isinstance(profile,str) or profile not in NATIVE_CAMERA_PROFILES or not TASKS[task].course_benchmark:
                 raise ValueError("Unrecognized native course camera profile or task")
             if any(case.get(k) for k in ("randomization","mounts","images","scene")) or robot.keys()-{"action_noise_std_rad"}:
                 raise ValueError("The native camera profile owns camera draws and requires default course physics")
@@ -107,7 +112,9 @@ def configure_suite(config, *, root=PROJECT_ROOT, default_noise_std_rad=DEFAULT_
     registry = policies(root)
     tasks = set()
     for job in jobs:
-        _keys(job, {"task", "controller", "parameters", "recording", "seeds", "grid", "cases", "max_steps", "actuation_group","frozen_release"})
+        _keys(job, {"task", "controller", "parameters", "recording", "seeds", "grid", "cases", "max_steps", "actuation_group","frozen_release","wrist_camera_profile"})
+        if "wrist_camera_profile" in job and job["wrist_camera_profile"] not in ("eai", "course"):
+            raise ValueError("Unknown wrist camera calibration")
         if "actuation_group" in job and (not isinstance(job["actuation_group"], str) or not job["actuation_group"].strip()):
             raise ValueError("A shared actuator-noise group must be a nonempty string")
         task = job.get("task")
@@ -136,6 +143,8 @@ def configure_suite(config, *, root=PROJECT_ROOT, default_noise_std_rad=DEFAULT_
         if not isinstance(job.get("cases"), list):
             raise ValueError("Provide a list of cases")
         _cases(job["cases"], task, default_noise_std_rad)
+        if grid != [1, 1] and any("spawn_region" in case for case in job["cases"]):
+            raise ValueError("Use either a spawn region or a layout grid")
         if any("camera_profile" in case for case in job["cases"]) and (grid != [1,1] or "max_steps" in job):
             raise ValueError("A native course camera profile requires the full default layout and course horizon")
     return cfg
@@ -151,7 +160,7 @@ def episodes(job):
                     yield {"task": job["task"], "case": case["name"], "layout_id": layout,
                            "cell": [x, y],
                            "episode_id": f"{job['task']}--{case['name']}--{layout}", "seed": seed,
-                           "region": [[x/nx, y/ny], [(x+1)/nx, (y+1)/ny]],
+                           "region": case.get("spawn_region", [[x/nx, y/ny], [(x+1)/nx, (y+1)/ny]]),
                            "controller": job["controller"], "perturbation": materialize(case, job["task"], seed, (x, y))}
 
 

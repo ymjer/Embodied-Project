@@ -5,9 +5,26 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
-# Keep the six released reports and write new training/evaluation runs locally.
+# Publish the course release and the reviewed Tower comparison.
 outputs/*
 !outputs/evaluation/
 outputs/evaluation/*
 !outputs/evaluation/index.json
-!outputs/evaluation/course-release-73ff4fe627ee69d8-*/
+!outputs/evaluation/course-release-*-normal/
+!outputs/evaluation/course-release-*-strong/
+outputs/evaluation/course-release-*/*.lock
+outputs/evaluation/course-release-*/annotations/
+outputs/evaluation/course-release-*/exports/
+!outputs/evaluation/tower-gpu-20261208-base/
+!outputs/evaluation/tower-gpu-20261208-feedback/
+!outputs/evaluation/tower-ablation-*/
+outputs/evaluation/tower-ablation-*/annotations/
+outputs/evaluation/tower-ablation-*/exports/
+outputs/evaluation/tower-gpu-20261208-*/annotations/
+outputs/evaluation/tower-gpu-20261208-*/exports/
+outputs/evaluation/tower-gpu-20261208-*/*.lock
+!outputs/tower/
+outputs/tower/*
+!outputs/tower/release/
+!outputs/tower/gpu-20261208/
+outputs/tower/gpu-20261208/*.lock

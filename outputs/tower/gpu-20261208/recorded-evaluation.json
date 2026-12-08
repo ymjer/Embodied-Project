@@ -1,0 +1,75 @@
+{
+  "plan": "56414190ea639ce5de2adf316029b8af54bb43e64824942612e3477e47e3194e",
+  "counts": {
+    "normal": {
+      "layouts": 512,
+      "base": {
+        "grip": 491,
+        "lift": 452,
+        "flight": 417,
+        "success": 377
+      },
+      "feedback": {
+        "grip": 491,
+        "lift": 456,
+        "flight": 417,
+        "success": 390
+      },
+      "gained": 25,
+      "lost": 12,
+      "paired_interval": [
+        0.001953125,
+        0.048828125
+      ],
+      "interventions": 352,
+      "no_change_disagreements": 0
+    },
+    "strong": {
+      "layouts": 512,
+      "base": {
+        "grip": 489,
+        "lift": 455,
+        "flight": 412,
+        "success": 383
+      },
+      "feedback": {
+        "grip": 489,
+        "lift": 452,
+        "flight": 407,
+        "success": 379
+      },
+      "gained": 17,
+      "lost": 21,
+      "paired_interval": [
+        -0.03125,
+        0.015625
+      ],
+      "interventions": 366,
+      "no_change_disagreements": 0
+    },
+    "strong_near": {
+      "layouts": 512,
+      "base": {
+        "grip": 415,
+        "lift": 292,
+        "flight": 217,
+        "success": 182
+      },
+      "feedback": {
+        "grip": 412,
+        "lift": 293,
+        "flight": 215,
+        "success": 184
+      },
+      "gained": 15,
+      "lost": 13,
+      "paired_interval": [
+        -0.015625,
+        0.025390625
+      ],
+      "interventions": 298,
+      "no_change_disagreements": 0
+    }
+  },
+  "meets_release_criteria": false
+}

@@ -1,0 +1,1884 @@
+{
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "conditions": {
+    "normal": {
+      "geometry": {
+        "plan_ms_p50_p95": [
+          6.9437999999999995,
+          10.040144999999999
+        ],
+        "command_us_p50_p95": [
+          0.8484375,
+          1.1330468749999998
+        ],
+        "samples": [
+          {
+            "seed": 270900002,
+            "plan_ms": 6.9079,
+            "commands": 64,
+            "command_us": 0.9140625
+          },
+          {
+            "seed": 270900005,
+            "plan_ms": 6.194,
+            "commands": 64,
+            "command_us": 0.7890625
+          },
+          {
+            "seed": 270900008,
+            "plan_ms": 8.919,
+            "commands": 64,
+            "command_us": 0.79375
+          },
+          {
+            "seed": 270900011,
+            "plan_ms": 6.218,
+            "commands": 64,
+            "command_us": 0.796875
+          },
+          {
+            "seed": 270900014,
+            "plan_ms": 6.3331,
+            "commands": 64,
+            "command_us": 0.871875
+          },
+          {
+            "seed": 270900017,
+            "plan_ms": 7.9704,
+            "commands": 64,
+            "command_us": 0.9953125
+          },
+          {
+            "seed": 270900020,
+            "plan_ms": 8.86,
+            "commands": 64,
+            "command_us": 0.8140625
+          },
+          {
+            "seed": 270900023,
+            "plan_ms": 10.2103,
+            "commands": 64,
+            "command_us": 0.84375
+          },
+          {
+            "seed": 270900026,
+            "plan_ms": 5.6666,
+            "commands": 64,
+            "command_us": 0.7515625
+          },
+          {
+            "seed": 270900029,
+            "plan_ms": 5.8022,
+            "commands": 64,
+            "command_us": 0.790625
+          },
+          {
+            "seed": 270900032,
+            "plan_ms": 8.7038,
+            "commands": 64,
+            "command_us": 0.95625
+          },
+          {
+            "seed": 270900035,
+            "plan_ms": 6.9797,
+            "commands": 64,
+            "command_us": 0.83125
+          },
+          {
+            "seed": 270900038,
+            "plan_ms": 5.9889,
+            "commands": 64,
+            "command_us": 0.86875
+          },
+          {
+            "seed": 270900041,
+            "plan_ms": 5.8485,
+            "commands": 64,
+            "command_us": 0.7703125
+          },
+          {
+            "seed": 270900044,
+            "plan_ms": 8.2697,
+            "commands": 64,
+            "command_us": 0.853125
+          },
+          {
+            "seed": 270900047,
+            "plan_ms": 5.8083,
+            "commands": 64,
+            "command_us": 0.778125
+          },
+          {
+            "seed": 270900050,
+            "plan_ms": 6.2237,
+            "commands": 64,
+            "command_us": 0.8703125
+          },
+          {
+            "seed": 270900053,
+            "plan_ms": 6.3843,
+            "commands": 64,
+            "command_us": 0.746875
+          },
+          {
+            "seed": 270900056,
+            "plan_ms": 9.8741,
+            "commands": 64,
+            "command_us": 0.8328125
+          },
+          {
+            "seed": 270900059,
+            "plan_ms": 7.7832,
+            "commands": 64,
+            "command_us": 0.8
+          },
+          {
+            "seed": 270900062,
+            "plan_ms": 9.0941,
+            "commands": 64,
+            "command_us": 1.121875
+          },
+          {
+            "seed": 270900065,
+            "plan_ms": 7.6756,
+            "commands": 64,
+            "command_us": 1.1859375
+          },
+          {
+            "seed": 270900068,
+            "plan_ms": 8.3124,
+            "commands": 64,
+            "command_us": 0.8640625
+          },
+          {
+            "seed": 270900071,
+            "plan_ms": 6.7338,
+            "commands": 64,
+            "command_us": 0.7953125
+          },
+          {
+            "seed": 270900074,
+            "plan_ms": 6.0938,
+            "commands": 64,
+            "command_us": 0.7546875
+          },
+          {
+            "seed": 270900077,
+            "plan_ms": 8.6692,
+            "commands": 64,
+            "command_us": 0.76875
+          },
+          {
+            "seed": 270900080,
+            "plan_ms": 9.6591,
+            "commands": 64,
+            "command_us": 0.89375
+          },
+          {
+            "seed": 270900083,
+            "plan_ms": 8.19,
+            "commands": 64,
+            "command_us": 1.1421875
+          },
+          {
+            "seed": 270900086,
+            "plan_ms": 7.3899,
+            "commands": 64,
+            "command_us": 0.878125
+          },
+          {
+            "seed": 270900089,
+            "plan_ms": 5.981,
+            "commands": 64,
+            "command_us": 0.8484375
+          },
+          {
+            "seed": 270900092,
+            "plan_ms": 9.3474,
+            "commands": 64,
+            "command_us": 0.890625
+          },
+          {
+            "seed": 270900095,
+            "plan_ms": 5.2298,
+            "commands": 64,
+            "command_us": 0.8109375
+          },
+          {
+            "seed": 270900098,
+            "plan_ms": 9.9203,
+            "commands": 64,
+            "command_us": 0.8265625
+          },
+          {
+            "seed": 270900101,
+            "plan_ms": 6.9064,
+            "commands": 64,
+            "command_us": 0.8484375
+          },
+          {
+            "seed": 270900104,
+            "plan_ms": 6.8979,
+            "commands": 64,
+            "command_us": 0.8234375
+          },
+          {
+            "seed": 270900107,
+            "plan_ms": 5.8862,
+            "commands": 64,
+            "command_us": 0.9234375
+          },
+          {
+            "seed": 270900110,
+            "plan_ms": 6.54,
+            "commands": 64,
+            "command_us": 0.7828125
+          },
+          {
+            "seed": 270900113,
+            "plan_ms": 5.5233,
+            "commands": 64,
+            "command_us": 0.7296875
+          },
+          {
+            "seed": 270900116,
+            "plan_ms": 9.1293,
+            "commands": 64,
+            "command_us": 0.8546875
+          },
+          {
+            "seed": 270900119,
+            "plan_ms": 16.1196,
+            "commands": 64,
+            "command_us": 1.028125
+          },
+          {
+            "seed": 270900122,
+            "plan_ms": 5.4161,
+            "commands": 64,
+            "command_us": 0.7078125
+          },
+          {
+            "seed": 270900125,
+            "plan_ms": 6.1902,
+            "commands": 64,
+            "command_us": 0.9546875
+          },
+          {
+            "seed": 270900128,
+            "plan_ms": 8.3604,
+            "commands": 64,
+            "command_us": 0.85
+          },
+          {
+            "seed": 270900131,
+            "plan_ms": 6.2711,
+            "commands": 64,
+            "command_us": 0.81875
+          },
+          {
+            "seed": 270900134,
+            "plan_ms": 6.1149,
+            "commands": 64,
+            "command_us": 0.8625
+          },
+          {
+            "seed": 270900137,
+            "plan_ms": 5.7985,
+            "commands": 64,
+            "command_us": 0.815625
+          },
+          {
+            "seed": 270900140,
+            "plan_ms": 10.1382,
+            "commands": 64,
+            "command_us": 1.3609375
+          },
+          {
+            "seed": 270900143,
+            "plan_ms": 8.1787,
+            "commands": 64,
+            "command_us": 0.89375
+          },
+          {
+            "seed": 270900146,
+            "plan_ms": 9.3161,
+            "commands": 64,
+            "command_us": 0.8671875
+          },
+          {
+            "seed": 270900149,
+            "plan_ms": 8.8519,
+            "commands": 64,
+            "command_us": 0.8484375
+          }
+        ]
+      },
+      "imitation": {
+        "plan_ms_p50_p95": [
+          7.80265,
+          10.120524999999997
+        ],
+        "command_us_p50_p95": [
+          0.8531249999999999,
+          1.190390625
+        ],
+        "samples": [
+          {
+            "seed": 270900002,
+            "plan_ms": 10.4885,
+            "commands": 64,
+            "command_us": 1.6484375
+          },
+          {
+            "seed": 270900005,
+            "plan_ms": 7.1748,
+            "commands": 64,
+            "command_us": 0.7984375
+          },
+          {
+            "seed": 270900008,
+            "plan_ms": 8.2302,
+            "commands": 64,
+            "command_us": 0.8328125
+          },
+          {
+            "seed": 270900011,
+            "plan_ms": 7.1493,
+            "commands": 64,
+            "command_us": 1.184375
+          },
+          {
+            "seed": 270900014,
+            "plan_ms": 7.3638,
+            "commands": 64,
+            "command_us": 0.8859375
+          },
+          {
+            "seed": 270900017,
+            "plan_ms": 8.0996,
+            "commands": 64,
+            "command_us": 0.840625
+          },
+          {
+            "seed": 270900020,
+            "plan_ms": 10.4263,
+            "commands": 64,
+            "command_us": 0.8671875
+          },
+          {
+            "seed": 270900023,
+            "plan_ms": 9.431,
+            "commands": 64,
+            "command_us": 1.0859375
+          },
+          {
+            "seed": 270900026,
+            "plan_ms": 8.0871,
+            "commands": 64,
+            "command_us": 0.81875
+          },
+          {
+            "seed": 270900029,
+            "plan_ms": 5.6825,
+            "commands": 64,
+            "command_us": 0.7515625
+          },
+          {
+            "seed": 270900032,
+            "plan_ms": 7.9846,
+            "commands": 64,
+            "command_us": 0.8859375
+          },
+          {
+            "seed": 270900035,
+            "plan_ms": 7.6354,
+            "commands": 64,
+            "command_us": 0.7375
+          },
+          {
+            "seed": 270900038,
+            "plan_ms": 6.613,
+            "commands": 64,
+            "command_us": 0.903125
+          },
+          {
+            "seed": 270900041,
+            "plan_ms": 6.5212,
+            "commands": 64,
+            "command_us": 1.21875
+          },
+          {
+            "seed": 270900044,
+            "plan_ms": 6.1518,
+            "commands": 64,
+            "command_us": 0.846875
+          },
+          {
+            "seed": 270900047,
+            "plan_ms": 6.9583,
+            "commands": 64,
+            "command_us": 1.1953125
+          },
+          {
+            "seed": 270900050,
+            "plan_ms": 5.9528,
+            "commands": 64,
+            "command_us": 0.815625
+          },
+          {
+            "seed": 270900053,
+            "plan_ms": 8.3425,
+            "commands": 64,
+            "command_us": 0.8875
+          },
+          {
+            "seed": 270900056,
+            "plan_ms": 8.9339,
+            "commands": 64,
+            "command_us": 0.9078125
+          },
+          {
+            "seed": 270900059,
+            "plan_ms": 7.8341,
+            "commands": 64,
+            "command_us": 0.809375
+          },
+          {
+            "seed": 270900062,
+            "plan_ms": 7.8914,
+            "commands": 64,
+            "command_us": 0.7984375
+          },
+          {
+            "seed": 270900065,
+            "plan_ms": 7.4495,
+            "commands": 64,
+            "command_us": 0.846875
+          },
+          {
+            "seed": 270900068,
+            "plan_ms": 7.7712,
+            "commands": 64,
+            "command_us": 0.846875
+          },
+          {
+            "seed": 270900071,
+            "plan_ms": 7.0815,
+            "commands": 64,
+            "command_us": 0.89375
+          },
+          {
+            "seed": 270900074,
+            "plan_ms": 8.0432,
+            "commands": 64,
+            "command_us": 0.8890625
+          },
+          {
+            "seed": 270900077,
+            "plan_ms": 9.334,
+            "commands": 64,
+            "command_us": 0.7984375
+          },
+          {
+            "seed": 270900080,
+            "plan_ms": 9.0322,
+            "commands": 64,
+            "command_us": 0.790625
+          },
+          {
+            "seed": 270900083,
+            "plan_ms": 8.3903,
+            "commands": 64,
+            "command_us": 1.09375
+          },
+          {
+            "seed": 270900086,
+            "plan_ms": 8.2207,
+            "commands": 64,
+            "command_us": 0.8875
+          },
+          {
+            "seed": 270900089,
+            "plan_ms": 5.4409,
+            "commands": 64,
+            "command_us": 1.096875
+          },
+          {
+            "seed": 270900092,
+            "plan_ms": 9.1172,
+            "commands": 64,
+            "command_us": 1.0890625
+          },
+          {
+            "seed": 270900095,
+            "plan_ms": 5.8431,
+            "commands": 64,
+            "command_us": 1.175
+          },
+          {
+            "seed": 270900098,
+            "plan_ms": 8.5804,
+            "commands": 64,
+            "command_us": 0.9
+          },
+          {
+            "seed": 270900101,
+            "plan_ms": 5.765,
+            "commands": 64,
+            "command_us": 0.8390625
+          },
+          {
+            "seed": 270900104,
+            "plan_ms": 8.4371,
+            "commands": 64,
+            "command_us": 0.8484375
+          },
+          {
+            "seed": 270900107,
+            "plan_ms": 9.3306,
+            "commands": 64,
+            "command_us": 0.8578125
+          },
+          {
+            "seed": 270900110,
+            "plan_ms": 6.2454,
+            "commands": 64,
+            "command_us": 0.8359375
+          },
+          {
+            "seed": 270900113,
+            "plan_ms": 7.4346,
+            "commands": 64,
+            "command_us": 0.9671875
+          },
+          {
+            "seed": 270900116,
+            "plan_ms": 8.0249,
+            "commands": 64,
+            "command_us": 0.8796875
+          },
+          {
+            "seed": 270900119,
+            "plan_ms": 15.0971,
+            "commands": 64,
+            "command_us": 0.9984375
+          },
+          {
+            "seed": 270900122,
+            "plan_ms": 6.4517,
+            "commands": 64,
+            "command_us": 0.759375
+          },
+          {
+            "seed": 270900125,
+            "plan_ms": 6.8754,
+            "commands": 64,
+            "command_us": 0.821875
+          },
+          {
+            "seed": 270900128,
+            "plan_ms": 8.1994,
+            "commands": 64,
+            "command_us": 0.7953125
+          },
+          {
+            "seed": 270900131,
+            "plan_ms": 6.4828,
+            "commands": 64,
+            "command_us": 0.825
+          },
+          {
+            "seed": 270900134,
+            "plan_ms": 5.5277,
+            "commands": 64,
+            "command_us": 0.803125
+          },
+          {
+            "seed": 270900137,
+            "plan_ms": 6.6621,
+            "commands": 64,
+            "command_us": 0.88125
+          },
+          {
+            "seed": 270900140,
+            "plan_ms": 9.7468,
+            "commands": 64,
+            "command_us": 0.834375
+          },
+          {
+            "seed": 270900143,
+            "plan_ms": 7.6355,
+            "commands": 64,
+            "command_us": 0.8203125
+          },
+          {
+            "seed": 270900146,
+            "plan_ms": 7.7279,
+            "commands": 64,
+            "command_us": 0.8671875
+          },
+          {
+            "seed": 270900149,
+            "plan_ms": 8.4377,
+            "commands": 64,
+            "command_us": 0.76875
+          }
+        ]
+      },
+      "release": {
+        "plan_ms_p50_p95": [
+          7.329599999999999,
+          10.044305
+        ],
+        "command_us_p50_p95": [
+          0.8296874999999999,
+          1.26078125
+        ],
+        "samples": [
+          {
+            "seed": 270900002,
+            "plan_ms": 7.0871,
+            "commands": 64,
+            "command_us": 0.865625
+          },
+          {
+            "seed": 270900005,
+            "plan_ms": 7.8935,
+            "commands": 64,
+            "command_us": 0.74375
+          },
+          {
+            "seed": 270900008,
+            "plan_ms": 7.3126,
+            "commands": 64,
+            "command_us": 0.7734375
+          },
+          {
+            "seed": 270900011,
+            "plan_ms": 6.3195,
+            "commands": 64,
+            "command_us": 0.7984375
+          },
+          {
+            "seed": 270900014,
+            "plan_ms": 6.8353,
+            "commands": 64,
+            "command_us": 0.8171875
+          },
+          {
+            "seed": 270900017,
+            "plan_ms": 8.9615,
+            "commands": 64,
+            "command_us": 0.8375
+          },
+          {
+            "seed": 270900020,
+            "plan_ms": 10.1006,
+            "commands": 64,
+            "command_us": 0.840625
+          },
+          {
+            "seed": 270900023,
+            "plan_ms": 9.1549,
+            "commands": 64,
+            "command_us": 1.465625
+          },
+          {
+            "seed": 270900026,
+            "plan_ms": 8.62,
+            "commands": 64,
+            "command_us": 0.84375
+          },
+          {
+            "seed": 270900029,
+            "plan_ms": 5.4584,
+            "commands": 64,
+            "command_us": 0.7015625
+          },
+          {
+            "seed": 270900032,
+            "plan_ms": 6.9257,
+            "commands": 64,
+            "command_us": 0.8265625
+          },
+          {
+            "seed": 270900035,
+            "plan_ms": 7.2306,
+            "commands": 64,
+            "command_us": 1.28125
+          },
+          {
+            "seed": 270900038,
+            "plan_ms": 7.1484,
+            "commands": 64,
+            "command_us": 1.1734375
+          },
+          {
+            "seed": 270900041,
+            "plan_ms": 6.6074,
+            "commands": 64,
+            "command_us": 0.8359375
+          },
+          {
+            "seed": 270900044,
+            "plan_ms": 7.2572,
+            "commands": 64,
+            "command_us": 1.2734375
+          },
+          {
+            "seed": 270900047,
+            "plan_ms": 7.3466,
+            "commands": 64,
+            "command_us": 1.1859375
+          },
+          {
+            "seed": 270900050,
+            "plan_ms": 5.4531,
+            "commands": 64,
+            "command_us": 0.7109375
+          },
+          {
+            "seed": 270900053,
+            "plan_ms": 8.8015,
+            "commands": 64,
+            "command_us": 0.821875
+          },
+          {
+            "seed": 270900056,
+            "plan_ms": 9.9755,
+            "commands": 64,
+            "command_us": 0.8625
+          },
+          {
+            "seed": 270900059,
+            "plan_ms": 7.1163,
+            "commands": 64,
+            "command_us": 0.771875
+          },
+          {
+            "seed": 270900062,
+            "plan_ms": 8.8158,
+            "commands": 64,
+            "command_us": 0.7921875
+          },
+          {
+            "seed": 270900065,
+            "plan_ms": 6.6925,
+            "commands": 64,
+            "command_us": 0.7390625
+          },
+          {
+            "seed": 270900068,
+            "plan_ms": 7.6899,
+            "commands": 64,
+            "command_us": 0.871875
+          },
+          {
+            "seed": 270900071,
+            "plan_ms": 8.7637,
+            "commands": 64,
+            "command_us": 0.8234375
+          },
+          {
+            "seed": 270900074,
+            "plan_ms": 7.8949,
+            "commands": 64,
+            "command_us": 0.7953125
+          },
+          {
+            "seed": 270900077,
+            "plan_ms": 8.8561,
+            "commands": 64,
+            "command_us": 0.8671875
+          },
+          {
+            "seed": 270900080,
+            "plan_ms": 8.6111,
+            "commands": 64,
+            "command_us": 0.7625
+          },
+          {
+            "seed": 270900083,
+            "plan_ms": 8.6294,
+            "commands": 64,
+            "command_us": 0.771875
+          },
+          {
+            "seed": 270900086,
+            "plan_ms": 6.639,
+            "commands": 64,
+            "command_us": 0.8828125
+          },
+          {
+            "seed": 270900089,
+            "plan_ms": 7.531,
+            "commands": 64,
+            "command_us": 0.8484375
+          },
+          {
+            "seed": 270900092,
+            "plan_ms": 9.0243,
+            "commands": 64,
+            "command_us": 1.234375
+          },
+          {
+            "seed": 270900095,
+            "plan_ms": 6.3938,
+            "commands": 64,
+            "command_us": 0.759375
+          },
+          {
+            "seed": 270900098,
+            "plan_ms": 8.6004,
+            "commands": 64,
+            "command_us": 0.8875
+          },
+          {
+            "seed": 270900101,
+            "plan_ms": 6.3817,
+            "commands": 64,
+            "command_us": 0.740625
+          },
+          {
+            "seed": 270900104,
+            "plan_ms": 5.8152,
+            "commands": 64,
+            "command_us": 0.8234375
+          },
+          {
+            "seed": 270900107,
+            "plan_ms": 7.9254,
+            "commands": 64,
+            "command_us": 0.7921875
+          },
+          {
+            "seed": 270900110,
+            "plan_ms": 6.3785,
+            "commands": 64,
+            "command_us": 0.85625
+          },
+          {
+            "seed": 270900113,
+            "plan_ms": 6.2679,
+            "commands": 64,
+            "command_us": 0.821875
+          },
+          {
+            "seed": 270900116,
+            "plan_ms": 11.426,
+            "commands": 64,
+            "command_us": 0.875
+          },
+          {
+            "seed": 270900119,
+            "plan_ms": 18.5538,
+            "commands": 64,
+            "command_us": 1.24375
+          },
+          {
+            "seed": 270900122,
+            "plan_ms": 5.9654,
+            "commands": 64,
+            "command_us": 0.721875
+          },
+          {
+            "seed": 270900125,
+            "plan_ms": 6.4731,
+            "commands": 64,
+            "command_us": 0.7859375
+          },
+          {
+            "seed": 270900128,
+            "plan_ms": 8.9843,
+            "commands": 64,
+            "command_us": 0.775
+          },
+          {
+            "seed": 270900131,
+            "plan_ms": 5.6481,
+            "commands": 64,
+            "command_us": 0.7453125
+          },
+          {
+            "seed": 270900134,
+            "plan_ms": 6.3733,
+            "commands": 64,
+            "command_us": 1.2453125
+          },
+          {
+            "seed": 270900137,
+            "plan_ms": 5.7251,
+            "commands": 64,
+            "command_us": 0.8796875
+          },
+          {
+            "seed": 270900140,
+            "plan_ms": 9.1282,
+            "commands": 64,
+            "command_us": 0.8046875
+          },
+          {
+            "seed": 270900143,
+            "plan_ms": 8.4168,
+            "commands": 64,
+            "command_us": 0.90625
+          },
+          {
+            "seed": 270900146,
+            "plan_ms": 7.2729,
+            "commands": 64,
+            "command_us": 1.221875
+          },
+          {
+            "seed": 270900149,
+            "plan_ms": 9.7531,
+            "commands": 64,
+            "command_us": 0.8328125
+          }
+        ]
+      }
+    },
+    "strong": {
+      "geometry": {
+        "plan_ms_p50_p95": [
+          7.53135,
+          11.401729999999999
+        ],
+        "command_us_p50_p95": [
+          0.86796875,
+          1.587499999999999
+        ],
+        "samples": [
+          {
+            "seed": 270900002,
+            "plan_ms": 6.1121,
+            "commands": 64,
+            "command_us": 0.8265625
+          },
+          {
+            "seed": 270900005,
+            "plan_ms": 7.302,
+            "commands": 64,
+            "command_us": 0.859375
+          },
+          {
+            "seed": 270900008,
+            "plan_ms": 9.9836,
+            "commands": 64,
+            "command_us": 0.8625
+          },
+          {
+            "seed": 270900011,
+            "plan_ms": 6.4561,
+            "commands": 64,
+            "command_us": 0.771875
+          },
+          {
+            "seed": 270900014,
+            "plan_ms": 7.5471,
+            "commands": 64,
+            "command_us": 0.8859375
+          },
+          {
+            "seed": 270900017,
+            "plan_ms": 8.8477,
+            "commands": 64,
+            "command_us": 0.8703125
+          },
+          {
+            "seed": 270900020,
+            "plan_ms": 11.0274,
+            "commands": 64,
+            "command_us": 0.928125
+          },
+          {
+            "seed": 270900023,
+            "plan_ms": 10.9988,
+            "commands": 64,
+            "command_us": 1.271875
+          },
+          {
+            "seed": 270900026,
+            "plan_ms": 7.6275,
+            "commands": 64,
+            "command_us": 0.88125
+          },
+          {
+            "seed": 270900029,
+            "plan_ms": 6.5697,
+            "commands": 64,
+            "command_us": 0.86875
+          },
+          {
+            "seed": 270900032,
+            "plan_ms": 9.1529,
+            "commands": 64,
+            "command_us": 0.9203125
+          },
+          {
+            "seed": 270900035,
+            "plan_ms": 6.9815,
+            "commands": 64,
+            "command_us": 0.81875
+          },
+          {
+            "seed": 270900038,
+            "plan_ms": 6.7144,
+            "commands": 64,
+            "command_us": 0.865625
+          },
+          {
+            "seed": 270900041,
+            "plan_ms": 6.4806,
+            "commands": 64,
+            "command_us": 1.196875
+          },
+          {
+            "seed": 270900044,
+            "plan_ms": 9.6805,
+            "commands": 64,
+            "command_us": 0.8890625
+          },
+          {
+            "seed": 270900047,
+            "plan_ms": 6.0991,
+            "commands": 64,
+            "command_us": 0.8875
+          },
+          {
+            "seed": 270900050,
+            "plan_ms": 6.942,
+            "commands": 64,
+            "command_us": 0.7578125
+          },
+          {
+            "seed": 270900053,
+            "plan_ms": 7.3213,
+            "commands": 64,
+            "command_us": 0.7796875
+          },
+          {
+            "seed": 270900056,
+            "plan_ms": 7.9599,
+            "commands": 64,
+            "command_us": 0.8421875
+          },
+          {
+            "seed": 270900059,
+            "plan_ms": 11.9094,
+            "commands": 64,
+            "command_us": 1.3421875
+          },
+          {
+            "seed": 270900062,
+            "plan_ms": 11.708,
+            "commands": 64,
+            "command_us": 0.9078125
+          },
+          {
+            "seed": 270900065,
+            "plan_ms": 9.9467,
+            "commands": 64,
+            "command_us": 1.3984375
+          },
+          {
+            "seed": 270900068,
+            "plan_ms": 8.4568,
+            "commands": 64,
+            "command_us": 0.8671875
+          },
+          {
+            "seed": 270900071,
+            "plan_ms": 7.2391,
+            "commands": 64,
+            "command_us": 0.8671875
+          },
+          {
+            "seed": 270900074,
+            "plan_ms": 7.1523,
+            "commands": 64,
+            "command_us": 0.83125
+          },
+          {
+            "seed": 270900077,
+            "plan_ms": 10.8167,
+            "commands": 64,
+            "command_us": 0.8875
+          },
+          {
+            "seed": 270900080,
+            "plan_ms": 10.1262,
+            "commands": 64,
+            "command_us": 1.7421875
+          },
+          {
+            "seed": 270900083,
+            "plan_ms": 8.8772,
+            "commands": 64,
+            "command_us": 0.89375
+          },
+          {
+            "seed": 270900086,
+            "plan_ms": 5.5757,
+            "commands": 64,
+            "command_us": 0.9453125
+          },
+          {
+            "seed": 270900089,
+            "plan_ms": 5.4685,
+            "commands": 64,
+            "command_us": 0.74375
+          },
+          {
+            "seed": 270900092,
+            "plan_ms": 8.7484,
+            "commands": 64,
+            "command_us": 0.7484375
+          },
+          {
+            "seed": 270900095,
+            "plan_ms": 7.1806,
+            "commands": 64,
+            "command_us": 0.85
+          },
+          {
+            "seed": 270900098,
+            "plan_ms": 7.0426,
+            "commands": 64,
+            "command_us": 0.825
+          },
+          {
+            "seed": 270900101,
+            "plan_ms": 6.8891,
+            "commands": 64,
+            "command_us": 0.9046875
+          },
+          {
+            "seed": 270900104,
+            "plan_ms": 6.5422,
+            "commands": 64,
+            "command_us": 0.9609375
+          },
+          {
+            "seed": 270900107,
+            "plan_ms": 8.1588,
+            "commands": 64,
+            "command_us": 0.8640625
+          },
+          {
+            "seed": 270900110,
+            "plan_ms": 7.5251,
+            "commands": 64,
+            "command_us": 0.8015625
+          },
+          {
+            "seed": 270900113,
+            "plan_ms": 6.2842,
+            "commands": 64,
+            "command_us": 0.884375
+          },
+          {
+            "seed": 270900116,
+            "plan_ms": 8.3863,
+            "commands": 64,
+            "command_us": 0.790625
+          },
+          {
+            "seed": 270900119,
+            "plan_ms": 17.3029,
+            "commands": 64,
+            "command_us": 0.8625
+          },
+          {
+            "seed": 270900122,
+            "plan_ms": 6.8664,
+            "commands": 64,
+            "command_us": 3.60625
+          },
+          {
+            "seed": 270900125,
+            "plan_ms": 6.9217,
+            "commands": 64,
+            "command_us": 0.8953125
+          },
+          {
+            "seed": 270900128,
+            "plan_ms": 8.0947,
+            "commands": 64,
+            "command_us": 0.8296875
+          },
+          {
+            "seed": 270900131,
+            "plan_ms": 5.7912,
+            "commands": 64,
+            "command_us": 0.7328125
+          },
+          {
+            "seed": 270900134,
+            "plan_ms": 4.8036,
+            "commands": 64,
+            "command_us": 0.71875
+          },
+          {
+            "seed": 270900137,
+            "plan_ms": 6.1217,
+            "commands": 64,
+            "command_us": 1.0140625
+          },
+          {
+            "seed": 270900140,
+            "plan_ms": 8.2602,
+            "commands": 64,
+            "command_us": 0.840625
+          },
+          {
+            "seed": 270900143,
+            "plan_ms": 7.849,
+            "commands": 64,
+            "command_us": 3.6921875
+          },
+          {
+            "seed": 270900146,
+            "plan_ms": 7.5376,
+            "commands": 64,
+            "command_us": 1.33125
+          },
+          {
+            "seed": 270900149,
+            "plan_ms": 9.5053,
+            "commands": 64,
+            "command_us": 0.8171875
+          }
+        ]
+      },
+      "imitation": {
+        "plan_ms_p50_p95": [
+          7.85045,
+          12.100669999999996
+        ],
+        "command_us_p50_p95": [
+          0.86796875,
+          1.268671875
+        ],
+        "samples": [
+          {
+            "seed": 270900002,
+            "plan_ms": 6.1307,
+            "commands": 64,
+            "command_us": 0.7953125
+          },
+          {
+            "seed": 270900005,
+            "plan_ms": 7.8934,
+            "commands": 64,
+            "command_us": 0.8296875
+          },
+          {
+            "seed": 270900008,
+            "plan_ms": 8.9861,
+            "commands": 64,
+            "command_us": 1.1453125
+          },
+          {
+            "seed": 270900011,
+            "plan_ms": 6.7935,
+            "commands": 64,
+            "command_us": 0.765625
+          },
+          {
+            "seed": 270900014,
+            "plan_ms": 6.0329,
+            "commands": 64,
+            "command_us": 0.7171875
+          },
+          {
+            "seed": 270900017,
+            "plan_ms": 8.0411,
+            "commands": 64,
+            "command_us": 1.2140625
+          },
+          {
+            "seed": 270900020,
+            "plan_ms": 11.1737,
+            "commands": 64,
+            "command_us": 0.9203125
+          },
+          {
+            "seed": 270900023,
+            "plan_ms": 10.6247,
+            "commands": 64,
+            "command_us": 0.8984375
+          },
+          {
+            "seed": 270900026,
+            "plan_ms": 8.7765,
+            "commands": 64,
+            "command_us": 1.2609375
+          },
+          {
+            "seed": 270900029,
+            "plan_ms": 6.2899,
+            "commands": 64,
+            "command_us": 0.8296875
+          },
+          {
+            "seed": 270900032,
+            "plan_ms": 8.2896,
+            "commands": 64,
+            "command_us": 0.8375
+          },
+          {
+            "seed": 270900035,
+            "plan_ms": 8.689,
+            "commands": 64,
+            "command_us": 0.9953125
+          },
+          {
+            "seed": 270900038,
+            "plan_ms": 6.8774,
+            "commands": 64,
+            "command_us": 0.91875
+          },
+          {
+            "seed": 270900041,
+            "plan_ms": 7.3892,
+            "commands": 64,
+            "command_us": 0.846875
+          },
+          {
+            "seed": 270900044,
+            "plan_ms": 9.6008,
+            "commands": 64,
+            "command_us": 1.2265625
+          },
+          {
+            "seed": 270900047,
+            "plan_ms": 6.9257,
+            "commands": 64,
+            "command_us": 0.8234375
+          },
+          {
+            "seed": 270900050,
+            "plan_ms": 6.2349,
+            "commands": 64,
+            "command_us": 0.825
+          },
+          {
+            "seed": 270900053,
+            "plan_ms": 12.8591,
+            "commands": 64,
+            "command_us": 1.275
+          },
+          {
+            "seed": 270900056,
+            "plan_ms": 8.805,
+            "commands": 64,
+            "command_us": 0.884375
+          },
+          {
+            "seed": 270900059,
+            "plan_ms": 8.2601,
+            "commands": 64,
+            "command_us": 0.8984375
+          },
+          {
+            "seed": 270900062,
+            "plan_ms": 8.2533,
+            "commands": 64,
+            "command_us": 0.821875
+          },
+          {
+            "seed": 270900065,
+            "plan_ms": 9.8888,
+            "commands": 64,
+            "command_us": 1.221875
+          },
+          {
+            "seed": 270900068,
+            "plan_ms": 8.1508,
+            "commands": 64,
+            "command_us": 0.8078125
+          },
+          {
+            "seed": 270900071,
+            "plan_ms": 7.3091,
+            "commands": 64,
+            "command_us": 0.8109375
+          },
+          {
+            "seed": 270900074,
+            "plan_ms": 7.2946,
+            "commands": 64,
+            "command_us": 0.915625
+          },
+          {
+            "seed": 270900077,
+            "plan_ms": 10.2695,
+            "commands": 64,
+            "command_us": 0.8390625
+          },
+          {
+            "seed": 270900080,
+            "plan_ms": 9.1142,
+            "commands": 64,
+            "command_us": 0.8515625
+          },
+          {
+            "seed": 270900083,
+            "plan_ms": 8.543,
+            "commands": 64,
+            "command_us": 2.984375
+          },
+          {
+            "seed": 270900086,
+            "plan_ms": 6.7804,
+            "commands": 64,
+            "command_us": 0.8703125
+          },
+          {
+            "seed": 270900089,
+            "plan_ms": 6.2332,
+            "commands": 64,
+            "command_us": 1.2109375
+          },
+          {
+            "seed": 270900092,
+            "plan_ms": 11.1546,
+            "commands": 64,
+            "command_us": 0.95
+          },
+          {
+            "seed": 270900095,
+            "plan_ms": 7.9459,
+            "commands": 64,
+            "command_us": 0.8703125
+          },
+          {
+            "seed": 270900098,
+            "plan_ms": 9.9424,
+            "commands": 64,
+            "command_us": 0.9453125
+          },
+          {
+            "seed": 270900101,
+            "plan_ms": 6.2338,
+            "commands": 64,
+            "command_us": 0.803125
+          },
+          {
+            "seed": 270900104,
+            "plan_ms": 6.7481,
+            "commands": 64,
+            "command_us": 0.865625
+          },
+          {
+            "seed": 270900107,
+            "plan_ms": 6.6764,
+            "commands": 64,
+            "command_us": 0.8109375
+          },
+          {
+            "seed": 270900110,
+            "plan_ms": 6.6166,
+            "commands": 64,
+            "command_us": 0.79375
+          },
+          {
+            "seed": 270900113,
+            "plan_ms": 5.9082,
+            "commands": 64,
+            "command_us": 0.7203125
+          },
+          {
+            "seed": 270900116,
+            "plan_ms": 7.8075,
+            "commands": 64,
+            "command_us": 0.8234375
+          },
+          {
+            "seed": 270900119,
+            "plan_ms": 16.7414,
+            "commands": 64,
+            "command_us": 0.828125
+          },
+          {
+            "seed": 270900122,
+            "plan_ms": 6.0358,
+            "commands": 64,
+            "command_us": 0.8171875
+          },
+          {
+            "seed": 270900125,
+            "plan_ms": 7.3057,
+            "commands": 64,
+            "command_us": 0.9140625
+          },
+          {
+            "seed": 270900128,
+            "plan_ms": 7.7594,
+            "commands": 64,
+            "command_us": 0.853125
+          },
+          {
+            "seed": 270900131,
+            "plan_ms": 7.3254,
+            "commands": 64,
+            "command_us": 1.246875
+          },
+          {
+            "seed": 270900134,
+            "plan_ms": 6.197,
+            "commands": 64,
+            "command_us": 0.815625
+          },
+          {
+            "seed": 270900137,
+            "plan_ms": 5.7161,
+            "commands": 64,
+            "command_us": 0.9671875
+          },
+          {
+            "seed": 270900140,
+            "plan_ms": 8.6283,
+            "commands": 64,
+            "command_us": 0.8703125
+          },
+          {
+            "seed": 270900143,
+            "plan_ms": 6.9092,
+            "commands": 64,
+            "command_us": 0.7765625
+          },
+          {
+            "seed": 270900146,
+            "plan_ms": 9.9811,
+            "commands": 64,
+            "command_us": 1.20625
+          },
+          {
+            "seed": 270900149,
+            "plan_ms": 15.9139,
+            "commands": 64,
+            "command_us": 1.6421875
+          }
+        ]
+      },
+      "release": {
+        "plan_ms_p50_p95": [
+          8.3191,
+          11.173949999999996
+        ],
+        "command_us_p50_p95": [
+          0.8453125,
+          1.2617187499999998
+        ],
+        "samples": [
+          {
+            "seed": 270900002,
+            "plan_ms": 7.242,
+            "commands": 64,
+            "command_us": 0.81875
+          },
+          {
+            "seed": 270900005,
+            "plan_ms": 8.0931,
+            "commands": 64,
+            "command_us": 0.796875
+          },
+          {
+            "seed": 270900008,
+            "plan_ms": 9.2325,
+            "commands": 64,
+            "command_us": 0.8453125
+          },
+          {
+            "seed": 270900011,
+            "plan_ms": 7.5051,
+            "commands": 64,
+            "command_us": 0.796875
+          },
+          {
+            "seed": 270900014,
+            "plan_ms": 5.9074,
+            "commands": 64,
+            "command_us": 0.7125
+          },
+          {
+            "seed": 270900017,
+            "plan_ms": 9.7861,
+            "commands": 64,
+            "command_us": 0.834375
+          },
+          {
+            "seed": 270900020,
+            "plan_ms": 10.1544,
+            "commands": 64,
+            "command_us": 0.8109375
+          },
+          {
+            "seed": 270900023,
+            "plan_ms": 10.5453,
+            "commands": 64,
+            "command_us": 0.91875
+          },
+          {
+            "seed": 270900026,
+            "plan_ms": 6.606,
+            "commands": 64,
+            "command_us": 0.75
+          },
+          {
+            "seed": 270900029,
+            "plan_ms": 7.1439,
+            "commands": 64,
+            "command_us": 0.8484375
+          },
+          {
+            "seed": 270900032,
+            "plan_ms": 8.249,
+            "commands": 64,
+            "command_us": 0.840625
+          },
+          {
+            "seed": 270900035,
+            "plan_ms": 9.8857,
+            "commands": 64,
+            "command_us": 0.8734375
+          },
+          {
+            "seed": 270900038,
+            "plan_ms": 7.57,
+            "commands": 64,
+            "command_us": 0.8140625
+          },
+          {
+            "seed": 270900041,
+            "plan_ms": 6.0102,
+            "commands": 64,
+            "command_us": 0.825
+          },
+          {
+            "seed": 270900044,
+            "plan_ms": 6.3204,
+            "commands": 64,
+            "command_us": 0.8046875
+          },
+          {
+            "seed": 270900047,
+            "plan_ms": 6.421,
+            "commands": 64,
+            "command_us": 0.953125
+          },
+          {
+            "seed": 270900050,
+            "plan_ms": 6.0879,
+            "commands": 64,
+            "command_us": 0.7875
+          },
+          {
+            "seed": 270900053,
+            "plan_ms": 8.7912,
+            "commands": 64,
+            "command_us": 1.0234375
+          },
+          {
+            "seed": 270900056,
+            "plan_ms": 8.4409,
+            "commands": 64,
+            "command_us": 0.815625
+          },
+          {
+            "seed": 270900059,
+            "plan_ms": 9.1668,
+            "commands": 64,
+            "command_us": 1.371875
+          },
+          {
+            "seed": 270900062,
+            "plan_ms": 11.9094,
+            "commands": 64,
+            "command_us": 1.2359375
+          },
+          {
+            "seed": 270900065,
+            "plan_ms": 9.2204,
+            "commands": 64,
+            "command_us": 0.8609375
+          },
+          {
+            "seed": 270900068,
+            "plan_ms": 8.3892,
+            "commands": 64,
+            "command_us": 0.8984375
+          },
+          {
+            "seed": 270900071,
+            "plan_ms": 7.8456,
+            "commands": 64,
+            "command_us": 0.825
+          },
+          {
+            "seed": 270900074,
+            "plan_ms": 7.8939,
+            "commands": 64,
+            "command_us": 0.80625
+          },
+          {
+            "seed": 270900077,
+            "plan_ms": 9.7154,
+            "commands": 64,
+            "command_us": 0.903125
+          },
+          {
+            "seed": 270900080,
+            "plan_ms": 8.1876,
+            "commands": 64,
+            "command_us": 0.94375
+          },
+          {
+            "seed": 270900083,
+            "plan_ms": 8.6583,
+            "commands": 64,
+            "command_us": 1.0515625
+          },
+          {
+            "seed": 270900086,
+            "plan_ms": 7.6934,
+            "commands": 64,
+            "command_us": 0.9859375
+          },
+          {
+            "seed": 270900089,
+            "plan_ms": 6.5638,
+            "commands": 64,
+            "command_us": 0.8703125
+          },
+          {
+            "seed": 270900092,
+            "plan_ms": 9.7705,
+            "commands": 64,
+            "command_us": 0.7953125
+          },
+          {
+            "seed": 270900095,
+            "plan_ms": 7.4827,
+            "commands": 64,
+            "command_us": 0.8453125
+          },
+          {
+            "seed": 270900098,
+            "plan_ms": 8.7117,
+            "commands": 64,
+            "command_us": 0.8203125
+          },
+          {
+            "seed": 270900101,
+            "plan_ms": 8.7576,
+            "commands": 64,
+            "command_us": 1.39375
+          },
+          {
+            "seed": 270900104,
+            "plan_ms": 9.5795,
+            "commands": 64,
+            "command_us": 0.915625
+          },
+          {
+            "seed": 270900107,
+            "plan_ms": 8.5738,
+            "commands": 64,
+            "command_us": 0.809375
+          },
+          {
+            "seed": 270900110,
+            "plan_ms": 9.0119,
+            "commands": 64,
+            "command_us": 0.8375
+          },
+          {
+            "seed": 270900113,
+            "plan_ms": 6.993,
+            "commands": 64,
+            "command_us": 0.8796875
+          },
+          {
+            "seed": 270900116,
+            "plan_ms": 8.426,
+            "commands": 64,
+            "command_us": 0.796875
+          },
+          {
+            "seed": 270900119,
+            "plan_ms": 17.9972,
+            "commands": 64,
+            "command_us": 0.871875
+          },
+          {
+            "seed": 270900122,
+            "plan_ms": 6.6221,
+            "commands": 64,
+            "command_us": 0.8875
+          },
+          {
+            "seed": 270900125,
+            "plan_ms": 7.9069,
+            "commands": 64,
+            "command_us": 0.90625
+          },
+          {
+            "seed": 270900128,
+            "plan_ms": 7.6303,
+            "commands": 64,
+            "command_us": 0.79375
+          },
+          {
+            "seed": 270900131,
+            "plan_ms": 7.0498,
+            "commands": 64,
+            "command_us": 0.8
+          },
+          {
+            "seed": 270900134,
+            "plan_ms": 5.7234,
+            "commands": 64,
+            "command_us": 0.8453125
+          },
+          {
+            "seed": 270900137,
+            "plan_ms": 7.6432,
+            "commands": 64,
+            "command_us": 0.8515625
+          },
+          {
+            "seed": 270900140,
+            "plan_ms": 10.0203,
+            "commands": 64,
+            "command_us": 0.8453125
+          },
+          {
+            "seed": 270900143,
+            "plan_ms": 10.2277,
+            "commands": 64,
+            "command_us": 0.796875
+          },
+          {
+            "seed": 270900146,
+            "plan_ms": 8.6335,
+            "commands": 64,
+            "command_us": 1.2828125
+          },
+          {
+            "seed": 270900149,
+            "plan_ms": 11.6883,
+            "commands": 64,
+            "command_us": 0.871875
+          }
+        ]
+      }
+    }
+  }
+}

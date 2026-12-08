@@ -469,7 +469,7 @@ class Player {
     const tiles = visible.map(view => view.tile);
     if (this.compare && this.main) {
       this.comparison = cameraView(this.main, true);
-      this.comparison.label.textContent = "基线 · " + (cameraNames[this.main] || this.main);
+      this.comparison.label.textContent = (this.baseline.run_title || this.baseline.policy?.label || "对照") + " · " + (cameraNames[this.main] || this.main);
       tiles.push(this.comparison.tile);
     }
     grid.classList.toggle("paired", !!this.compare);
@@ -484,7 +484,7 @@ class Player {
     check.type = "checkbox";
     check.checked = true;
     label.title = this.baseline.title || this.baselineId;
-    label.append(check, document.createTextNode("对照基线"));
+    label.append(check, document.createTextNode("对照 · " + (this.baseline.run_title || this.baseline.policy?.label || "基线")));
     this.toolbar.append(label);
     this.listen(check, "change", () => {
       this.compare = check.checked;

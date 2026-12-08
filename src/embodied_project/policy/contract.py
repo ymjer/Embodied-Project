@@ -8,7 +8,7 @@ import numpy as np
 from embodied_project.conventions import ARM_INDEX, JOINT_NAMES
 from embodied_project.rig import SO101_URDF
 from embodied_project.tasks import TASKS
-from embodied_project.policy.interfaces import COURSE_TASKS
+from embodied_project.policy.interfaces import ENCODED_TASKS
 
 
 CONTROL_HZ = 20
@@ -24,7 +24,7 @@ class Contract:
     max_delta_rad: float = 0.12
 
     def __post_init__(self):
-        if self.task not in COURSE_TASKS:
+        if self.task not in ENCODED_TASKS:
             raise ValueError(f"Unsupported joint-control task: {self.task}")
         bounds = np.asarray((self.lower, self.upper))
         if (bounds.shape != (2, 6) or not np.isfinite(bounds).all()
@@ -54,7 +54,7 @@ class Contract:
 
     @property
     def proprio_size(self):
-        return 2 * self.actions + len(COURSE_TASKS)
+        return 2 * self.actions + len(ENCODED_TASKS)
 
     def manifest(self):
         return {**asdict(self), "cameras": list(self.layout.cameras),
@@ -70,7 +70,7 @@ class Contract:
     def proprio(self, measured, previous):
         q = measured.reshape(-1, 6)
         q = 2 * (q - self.lower) / np.subtract(self.upper, self.lower) - 1
-        task_id = np.eye(len(COURSE_TASKS), dtype=np.float32)[COURSE_TASKS.index(self.task)]
+        task_id = np.eye(len(ENCODED_TASKS), dtype=np.float32)[ENCODED_TASKS.index(self.task)]
         return np.concatenate((q.ravel(), previous, task_id)).astype(np.float32)
 
     def label(self, measured, target):

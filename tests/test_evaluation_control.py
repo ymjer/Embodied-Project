@@ -119,3 +119,62 @@ def test_stop_before_native_worker_starts_is_a_clean_interruption(tmp_path):
     state = json.loads((out / "run-state.json").read_text())
     assert state["state"] == "interrupted" and state["pending"] == state["planned"]
     assert not (out / "episodes.jsonl").read_bytes()
+
+
+def test_resume_rerecords_only_missing_trajectories(tmp_path, monkeypatch):
+    from embodied_project.evaluation.results import records
+
+    monkeypatch.setattr(runner, "make_environment", lambda *args, **kwargs: TestEnvironment())
+    calls = []
+
+    class TraceWriter(FrameLog):
+        def finalize(self, episode_id):
+            calls.append(episode_id)
+            self.trace = episode_id
+            return None
+
+    cfg = _recipe(tmp_path)
+    out = runner.run_suite(cfg, output_dir=tmp_path / "run", writer_factory=TraceWriter)
+    missing = calls[1]
+    (out / missing).unlink()
+    with (out / "episodes.jsonl").open("ab") as log:
+        log.write(b'{"unfinished":')
+    calls.clear()
+    runner.run_suite(cfg, output_dir=out, writer_factory=TraceWriter, resume=True)
+    assert calls == [missing]
+    rows = list(records(out / "episodes.jsonl"))
+    assert len({r["episode_id"] for r in rows}) == len(rows) == 6
+    assert all((out / r["trajectory"]).is_file() for r in rows)
+
+
+def test_resume_replaces_an_incomplete_full_replay(tmp_path, monkeypatch):
+    from embodied_project.evaluation.results import records
+
+    monkeypatch.setattr(runner, "make_environment", lambda *args, **kwargs: TestEnvironment())
+
+    class FullWriter:
+        def __init__(self, output):
+            self.output = output
+
+        def __call__(self, ep, env, step, obs, info):
+            if step == 0:
+                self.folder = self.output / "replays" / ("ep-" + ep["episode_id"])
+                self.folder.mkdir(parents=True, exist_ok=False)
+                (self.folder / "scene.npz").touch()
+            self.frames = step + 1
+
+        def finalize(self, eid):
+            self.trace = eid + ".npz"
+            (self.output / self.trace).touch()
+            return {"path": self.folder.relative_to(self.output).as_posix(), "frames": self.frames}
+
+    config = yaml.safe_load(_recipe(tmp_path).read_text())
+    config["jobs"][0].update(recording="full", seeds=[0], cases=[{"name": "baseline"}])
+    out = runner.run_suite(config, output_dir=tmp_path / "full", writer_factory=FullWriter)
+    row, = records(out / "episodes.jsonl")
+    scene = out / row["replay"]["path"] / "scene.npz"
+    scene.unlink()
+    runner.run_suite(config, output_dir=out, writer_factory=FullWriter, resume=True)
+    repaired, = records(out / "episodes.jsonl")
+    assert repaired["status"] == "success" and scene.is_file()
+    assert not list((out / "replays").glob(".incomplete-*"))

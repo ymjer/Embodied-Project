@@ -1,0 +1,78 @@
+{
+  "train": {
+    "attempts": 316,
+    "successes": 120,
+    "quadrants": {
+      "0": 30,
+      "1": 30,
+      "2": 30,
+      "3": 30
+    },
+    "quadrant_attempts": {
+      "0": 212,
+      "1": 35,
+      "2": 35,
+      "3": 34
+    },
+    "frames": 29235,
+    "transitions": 29115,
+    "phases": {
+      "接近塔": 4200,
+      "侧向接近": 3600,
+      "对准底块": 3360,
+      "夹紧底块": 3600,
+      "举起整塔": 4800,
+      "保持": 5400,
+      "上颠": 240,
+      "回落接块": 240,
+      "接稳": 3675
+    },
+    "failures": {
+      "lateral_shift": 42,
+      "lost_base_grip": 9,
+      "red_contact": 43,
+      "lost_catch": 11,
+      "broken_stack": 86,
+      "trajectory_exhausted": 4,
+      "broken_stack,lateral_shift": 1
+    }
+  },
+  "validation": {
+    "attempts": 122,
+    "successes": 30,
+    "quadrants": {
+      "0": 8,
+      "1": 8,
+      "2": 7,
+      "3": 7
+    },
+    "quadrant_attempts": {
+      "0": 89,
+      "1": 14,
+      "2": 11,
+      "3": 8
+    },
+    "frames": 7307,
+    "transitions": 7277,
+    "phases": {
+      "接近塔": 1050,
+      "侧向接近": 900,
+      "对准底块": 840,
+      "夹紧底块": 902,
+      "举起整塔": 1200,
+      "保持": 1350,
+      "上颠": 60,
+      "回落接块": 60,
+      "接稳": 915
+    },
+    "failures": {
+      "lateral_shift": 22,
+      "red_contact": 23,
+      "trajectory_exhausted": 5,
+      "broken_stack": 36,
+      "lost_catch": 3,
+      "broken_stack,lateral_shift": 1,
+      "lost_base_grip": 2
+    }
+  }
+}

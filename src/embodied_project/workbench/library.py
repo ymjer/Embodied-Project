@@ -106,6 +106,12 @@ def source(root, key):
     if kind != "sim":
         raise FileNotFoundError(key)
     path = resolve_run(root, "e~" + name)
+    # Earlier single-cell links omitted the grid prefix. Prefer the recorded suite episode.
+    prefix, sep, seed = episode.rpartition("--s")
+    if sep and seed.isdecimal():
+        canonical = f"{prefix}--x0-y0-s{seed}"
+        if (path / "trajectories" / (canonical + ".npz")).is_file():
+            episode = canonical
     if not ((path / "trajectories" / (episode + ".npz")).is_file()
             or (path / "replays" / ("ep-" + episode) / "scene.npz").is_file()):
         raise FileNotFoundError(key)
@@ -162,6 +168,7 @@ def timeline(root, key):
                                           "initial_cube_yaw_deg", "actuation") if k in record}
         trajectory = Trajectory.load(trace)
         result = common | trajectory.timeline() | context | describe(record or trajectory.metadata) | {"title": episode}
+        result["run_title"] = manifest(owner)["title"]
         if has_scene:
             result.update(orbit=True, cameras=list(_replay(owner, episode).cameras), view_source="recorded")
         elif trajectory.orientations and "pose_replay" in trajectory.metadata:

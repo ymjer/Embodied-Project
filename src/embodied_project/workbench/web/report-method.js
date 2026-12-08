@@ -15,6 +15,8 @@ export function evaluationMethod(run, selectedTask) {
       ["模型输出", policy.model],
       ["评测时的观测", observations.join("、")],
       ["策略权重 SHA-256", policy.sha256 ? el("code", {}, policy.sha256) : null],
+      ...Object.entries(job.parameters || {}).filter(([k]) => k.endsWith("_sha256"))
+        .map(([k,v]) => [policy.parameters?.[k]?.label || k, el("code", {}, v)]),
     ]);
     if (run.config.jobs.length > 1) content.append(el("h4", {}, taskName(job.task)));
     content.append(fields);

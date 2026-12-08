@@ -1,0 +1,26 @@
+{
+  "plan": "56414190ea639ce5de2adf316029b8af54bb43e64824942612e3477e47e3194e",
+  "seed": 8300064,
+  "domain": 2,
+  "base": {
+    "grip": true,
+    "lift": true,
+    "flight": false,
+    "success": false,
+    "steps": 209,
+    "reason": "red_contact",
+    "choice": null
+  },
+  "feedback": {
+    "grip": true,
+    "lift": true,
+    "flight": false,
+    "success": false,
+    "steps": 209,
+    "reason": "red_contact",
+    "choice": [
+      0,
+      4
+    ]
+  }
+}

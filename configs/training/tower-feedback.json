@@ -1,0 +1,13 @@
+{
+  "base": "models/policies/tower-near-base.npz",
+  "base_sha256": "e92dc4e8d0f127c1cabf810c19f6b9204a0730e7922fbf0676617abace196286",
+  "observer": "models/vision/tower-grasp-dual.pt",
+  "observer_sha256": "7eb3b6765ab5116ad2c87da07aab4d573f78c47c8500aec46e50c4c65c60422e",
+  "train": [8100000, 512],
+  "validation": [8200000, 128],
+  "evaluation": [8300000, 512],
+  "epochs": 32,
+  "batch_size": 64,
+  "learning_rate": 0.0005,
+  "seed": 5813
+}

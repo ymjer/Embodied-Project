@@ -121,6 +121,9 @@ export function createResults({openTrajectory, openResults, manage, notice}) {
         checked = new Set([...checked].filter((key) => ids.has(key)));
         renderDetail();
       }
+      if (activePane === "comparison-pane" && compareId && activeState(comparison?.state)) {
+        await chooseComparison(compareId);
+      }
     } catch (error) {
       if (controller.signal.aborted) return;
       if (!run) detail.replaceChildren(el("p", {class: "panel empty-state"}, `读取运行失败 · ${error.message}`));
@@ -173,6 +176,10 @@ export function createResults({openTrajectory, openResults, manage, notice}) {
     const rows=scopeRows(), validCount=rows.filter(valid).length;
     const wins=rows.filter(row=>row.status==="success").length;
     const actions=el("div",{class:"toolbar"});
+    const playable = rows.filter(row => row.trajectory_id);
+    if (playable.length) {
+      actions.append(action("播放首局回放", () => openTrajectory(playable[0].trajectory_id, null, run.id), "primary"));
+    }
     actions.append(...recordingLinks(run.recordings));
     if (run.rerunnable) actions.append(action("复测整次运行",trigger=>rerun({},trigger)));
     const management=action("管理报告",trigger=>manage(run,trigger,async id=>{
@@ -207,7 +214,8 @@ export function createResults({openTrajectory, openResults, manage, notice}) {
         legend.append(el("span", {}, el("i", {class:"segment "+key}), label+" "+count));
       }
     }
-    const totalLabel=filters.task ? "已记录 "+rows.length+" 回合" : "计划 "+run.summary.planned+" 回合";
+    const totalLabel=(filters.task ? "已记录 "+rows.length+" 回合" : "计划 "+run.summary.planned+" 回合")
+      + (playable.length ? " · 已保存 "+playable.length+" 个回放" : "");
     const summaryCard=el("div",{class:"report-score"},
       el("div",{class:"score-numeric"},explain("成功率",concepts.rate),el("strong",{},percent(wins,validCount)),
         el("small",{},wins+" 成功 / "+validCount+" 有效回合")),
@@ -313,6 +321,12 @@ export function createResults({openTrajectory, openResults, manage, notice}) {
       } else {
         target.replaceChildren(episodeSection(id === "comparison-pane"));
         renderEpisodes();
+        const peer = run.paired_report;
+        if (id === "comparison-pane" && !compareId && peer && runs.some(row => row.id === peer)) {
+          const selector = target.querySelector(".compare-box select");
+          selector.value = peer;
+          void chooseComparison(peer);
+        }
         const viewport = refs.episodeTable.querySelector(".table-scroll");
         if (viewport) viewport.scrollTop = previous;
       }
@@ -499,7 +513,8 @@ export function createResults({openTrajectory, openResults, manage, notice}) {
     }));
   }
 
-  return {refresh, needsRefresh: () => activeState(run?.state), close() {
+  return {refresh, needsRefresh: () => activeState(run?.state)
+    || (activePane === "comparison-pane" && activeState(comparison?.state)), close() {
     loadController?.abort();
     compareController?.abort();
   }};

@@ -178,6 +178,8 @@ dev = [
     { name = "pytest" },
 ]
 neural = [
+    { name = "filelock", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "filelock", version = "4.3.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "opencv-python" },
     { name = "torch" },
     { name = "torchvision" },
@@ -203,6 +205,7 @@ workbench = [
 requires-dist = [
     { name = "av", marker = "extra == 'data'", specifier = ">=14,<17" },
     { name = "av", marker = "extra == 'workbench'", specifier = ">=14,<17" },
+    { name = "filelock", marker = "extra == 'neural'", specifier = ">=3.13" },
     { name = "flask", marker = "extra == 'workbench'", specifier = ">=3,<4" },
     { name = "gymnasium", marker = "extra == 'sim'", specifier = ">=1.0,<2" },
     { name = "numpy", specifier = ">=1.26,<2" },

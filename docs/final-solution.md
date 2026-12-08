@@ -1,6 +1,10 @@
-# SO-101 三任务最终方案
+# SO-101 四任务最终方案
 
 Lift、Stack 和 Sort 共用一条控制链。独立的视觉模型根据前视和腕视 RGB 估计方块与夹爪的相对位置。阶段控制器决定当前操作，小动作由循环网络生成。最终发布的 Lift 使用模仿学习权重，Stack 使用模仿学习得到的抓取和精放权重，Sort 使用从模仿策略继续训练的强化学习权重。
+
+第四项 Tower 是项目自定义的举塔颠接任务。策略从前视图像估计预叠塔的位置，用模仿学习和仿真动作搜索得到的九段关节动作完成抓举、上颠和接稳。四项任务共用权重发布、按种子评测和双视角回放流程。详见 [Tower 方案](tower-policy.md)。
+
+在 Tower 的 50 个强相机扰动布局上，纯几何轨迹接稳 29 局，加入模仿残差后接稳 34 局，再按训练回报选择动作参数后接稳 44 局。三组共用定位与逆运动学，逐阶段结果和同种子回放见 [Tower 控制方法对照](tower-policy.md#同一布局下学习改善了哪一步)。
 
 ## 每一步如何控制
 
@@ -48,8 +52,9 @@ flowchart LR
 | Lift | 49/50（98%） | 50/50（100%） | 50 |
 | Stack | 40/50（80%） | 22/50（44%） | 50 |
 | Sort | 41/50（82%） | 42/50（84%） | 50 |
+| Tower（自定义） | 41/50（82%） | 44/50（88%） | 50 |
 
-两种条件逐种子配对。方块初始位姿、关节、质量和摩擦一致，执行噪声均为零。强观测条件对各活动相机独立采样，平移上限 6 mm、旋转 4°、径向畸变系数 0.06、曝光 0.35 EV、RGB 增益偏移 0.15、模糊 σ 0.65。按整局课程判据计分，抓空、对齐失败和超时都计入分母。Stack 在强观测下少成功 18 局，是三项中最大的落差。这些数字来自本机仿真；实机部署需要独立标定和实机测量。
+两种条件逐种子配对。方块初始位姿、关节、质量和摩擦一致，执行噪声均为零。强观测条件对各活动相机独立采样，平移上限 6 mm、旋转 4°、径向畸变系数 0.06、曝光 0.35 EV、RGB 增益偏移 0.15、模糊 σ 0.65。按各自任务的整局判据计分，抓空、对齐失败和超时都计入分母。Stack 在强观测下少成功 18 局，落差最大。表中数字均来自本机仿真。
 
 Lift 要求方块底部离桌至少 5 cm，连续保持 5 步。Stack 检查上下支撑、中心偏差和高度，Sort 检查两色方块分别进入目标格且与桌面接触。两项放置任务还检查放手后的稳定性，连续保持 8 步。正常课程报告可从[工作台课程页](http://127.0.0.1:8765/#course)进入，强观测报告在报告库。原始判据与任务说明见[课程公告](../course/project_announcement.pdf)。
 
@@ -62,8 +67,9 @@ Lift 要求方块底部离桌至少 5 cm，连续保持 5 步。Stack 检查上�
 | Lift | 200 | 49 个成功回合均记录到底面离桌至少 5 cm，且双指接触下连续举起至少 5 步。环境以高度及保持步数判分。 |
 | Stack | 400 | 40 个成功回合均记录到红绿块与桌面的支撑关系、水平中心偏差 ≤ 6 mm、松手后稳定至少 8 步。 |
 | Sort | 400 | 41 个成功回合均记录到两块的完整投影进入各自目标格、松手后稳定至少 8 步。环境同时检查两块接触桌面。 |
+| Tower（自定义） | 700 | 中央格全区抽样。右手夹绿块，将整塔举稳 20 步，上颠红块使其离开绿块至少 8 mm，再接稳 20 步。 |
 
-策略按任务调用，接口接收任务提示、前视与活动腕视 RGB 和关节状态，输出绝对关节位置目标。Lift、Stack 输出 6 维，Sort 输出 12 维。三个任务各 50 个种子见[发布清单](../models/release.json)。全部 150 次尝试都有轨迹，课程页分别链接成功与失败案例。控制流程提前结束而目标尚未达成的回合按失败计入分母。
+策略按任务调用，接口接收任务提示、前视与活动腕视 RGB 和关节状态，输出绝对关节位置目标。Lift、Stack、Tower 输出 6 维，Sort 输出 12 维。每项各用 50 个种子，两种条件共 400 次尝试，每次均有轨迹。课程页列出正常条件的 200 局，报告库可打开全部终评。控制流程提前结束而目标尚未达成的回合计为失败。[发布清单](../models/release.json)
 
 公告 §4.4 将轨迹采集、仿真策略和实机评测分别评分。三个正常课程报告均超过仿真策略的 50% 档线，所保存的成功及失败轨迹可供核查采集结果。强观测报告用于鲁棒性分析。实机得分需要现场测试记录。[评分表](../course/project_announcement.pdf)
 
@@ -75,6 +81,7 @@ Lift 要求方块底部离桌至少 5 cm，连续保持 5 步。Stack 检查上�
 python -m embodied_project.deployment verify
 python -m embodied_project.deployment evaluate --task stack --condition normal --seed 264300002
 python -m embodied_project.deployment evaluate --task sort --condition strong --workers 2
+python -m embodied_project.deployment evaluate --task tower --condition normal --seed 270900002
 python -m embodied_project.workbench --open
 ```
 
@@ -110,6 +117,8 @@ python -m embodied_project.training.reinforcement --bc outputs/rebuild/bc/sort/c
 | `sim`、`data` | SO-101 环境、原生任务判据、相机和扰动；真实轨迹读取、标定和动作对齐 |
 | `deployment`、`evaluation` | 最终模型入口和指纹校验；固定种子调度、逐局执行及统计 |
 | `experiments`、`replay`、`workbench` | 运行记录和复测管理、按位姿重渲染、课程页和报告库 |
-| `extensions/keyboard` | 课程用轨迹采集和键盘演示；自定义 Tower 环境、演示轨迹与成功判据也保留在仓库中 |
+| `extensions/keyboard` | 课程轨迹采集与键盘演示 |
 
-运行 `python -m pytest -q` 可检查课程接口、阶段切换、标签和训练契约、权重绑定、报告与回放。Tower 的课程仿真演示可用 `python -m embodied_project.extensions.keyboard --task tower --check` 单独运行。
+运行 `python -m pytest -q` 可检查课程接口、阶段切换、标签和训练契约、权重绑定、报告与回放。
+
+四个任务均可通过 `python -m embodied_project.deployment publish --task <任务名> --workers 2` 运行并发布两种条件的完整终评。发布器校验每局轨迹和配对初态，再更新工作台共用的终评索引。Tower 的 512 种子训练对照另见 [Tower 方案](tower-policy.md)。

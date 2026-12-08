@@ -226,6 +226,67 @@
         267600146,
         267600149
       ]
+    },
+    "tower": {
+      "controller": "tower_rl",
+      "actor": "models/policies/tower-near-base.npz",
+      "sha256": "e92dc4e8d0f127c1cabf810c19f6b9204a0730e7922fbf0676617abace196286",
+      "controls": {},
+      "assets": [
+        "assets/robots/so101/so101.urdf"
+      ],
+      "seeds": [
+        270900002,
+        270900005,
+        270900008,
+        270900011,
+        270900014,
+        270900017,
+        270900020,
+        270900023,
+        270900026,
+        270900029,
+        270900032,
+        270900035,
+        270900038,
+        270900041,
+        270900044,
+        270900047,
+        270900050,
+        270900053,
+        270900056,
+        270900059,
+        270900062,
+        270900065,
+        270900068,
+        270900071,
+        270900074,
+        270900077,
+        270900080,
+        270900083,
+        270900086,
+        270900089,
+        270900092,
+        270900095,
+        270900098,
+        270900101,
+        270900104,
+        270900107,
+        270900110,
+        270900113,
+        270900116,
+        270900119,
+        270900122,
+        270900125,
+        270900128,
+        270900131,
+        270900134,
+        270900137,
+        270900140,
+        270900143,
+        270900146,
+        270900149
+      ]
     }
   },
   "files": {
@@ -267,7 +328,8 @@
     "assets/robots/so101/so101.srdf": "56db1fc1614d468ad017f13b21f31da106cb091ea42b8c92b1814c5c283e09d8",
     "assets/robots/so101/so101.urdf": "5c9544efb6ebb38f65301635e6a96d7e8e1233447d29254be511150b85eb8415",
     "assets/robots/so101/so101_collision.urdf": "c390fafc794b21ff233ba6dab988c1b84263fab0034fa867e784f6aa5e01f3ec",
-    "models/vision/stack/best.pt": "128ea6c23ed3d3bc763f5b7b7b191f550a515d6a8b14ef1085d24b90149d8d73"
+    "models/vision/stack/best.pt": "128ea6c23ed3d3bc763f5b7b7b191f550a515d6a8b14ef1085d24b90149d8d73",
+    "models/policies/tower-near-base.npz": "e92dc4e8d0f127c1cabf810c19f6b9204a0730e7922fbf0676617abace196286"
   },
   "embedded_paths": {
     "outputs/lift-grasp-vision-20261127-a/fitting/best.pt": "models/vision/lift-wrist.pt",
@@ -286,5 +348,25 @@
     "outputs/front-taskwise-20261128/best/bases/sort/bundle.json": "models/vision/front/bases/sort/bundle.json",
     "actors/sort/strong-selected-rl.pt": "models/policies/sort.pt",
     "outputs/metric-three-20261127-a/stack/vision-fit/bundle.json": "models/vision/stack/bundle.json"
-  }
+  },
+  "previous_releases": [
+    {
+      "manifest": "outputs/end-to-end-20261129/final/release/deployment.json",
+      "sha256": "73ff4fe627ee69d8f94f9385415ef395f4ff4f481c6783fd6f891b73be397b0f",
+      "tasks": [
+        "lift",
+        "stack",
+        "sort"
+      ]
+    },
+    {
+      "manifest": "models/release.json",
+      "sha256": "761db86c187da9eec3dd582e45f04d92ae1c77c37a0bdfa0aa4794182506a825",
+      "tasks": [
+        "lift",
+        "stack",
+        "sort"
+      ]
+    }
+  ]
 }

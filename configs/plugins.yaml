@@ -1,4 +1,7 @@
 policies:
+  tower_rl: embodied_project.policy.tower_plugin:spec
+  tower_geometry: embodied_project.evaluation.tower_controls:geometry
+  tower_imitation: embodied_project.evaluation.tower_controls:imitation
   metric_contact: embodied_project.policy.contact.plugin:spec
   metric_stack: embodied_project.policy.stack.plugin:spec
 trainers:

@@ -31,13 +31,16 @@ class PlacementConfig:
 
 class PlacementEnv(BaseSO101Env):
     requires_settled_release = True
+    stacked_start = False
 
     def __init__(self, *, task_config=None, **kwargs):
         task_config = task_config or self.config_type()
         xmin, xmax, ymin, ymax = self.start_cell
         spans = (xmax - xmin, ymax - ymin)
         side = 2 * max(self._radii(task_config))
-        if not (side <= min(spans) and 2 * side + 0.002 < max(spans)):
+        if side > min(spans):
+            raise ValueError("The cube footprint exceeds the start cell")
+        if not self.stacked_start and 2 * side + 0.002 >= max(spans):
             raise ValueError("The start cell must fit two separated cubes")
         super().__init__(task_config=task_config, **kwargs)
 
@@ -77,25 +80,27 @@ class PlacementEnv(BaseSO101Env):
         return (xmin <= x - extent[0] and x + extent[0] <= xmax and
                 ymin <= y - extent[1] and y + extent[1] <= ymax)
 
-    def _evaluate_task(self):
-        red = self.red_cube.get_pose().to_transformation_matrix()
-        green = self.green_cube.get_pose().to_transformation_matrix()
+    def _contact_pairs(self):
         contacts = set()
-        held = False
         for contact in self.scene.get_contacts():
             if not any(np.linalg.norm(p.impulse) > 1e-8 for p in contact.points):
                 continue
             a, b = contact.bodies
             contacts.add(frozenset((a.entity, b.entity)))
-            for block, other in ((a, b), (b, a)):
-                if block in (self.red_body, self.green_body) and other.entity not in (
-                    self.tabletop.ground, self.red_cube, self.green_cube
-                ):
-                    held = True
-        stable = all(np.linalg.norm(body.linear_velocity) < 0.02 and
-                     np.linalg.norm(body.angular_velocity) < 0.5
-                     for body in (self.red_body, self.green_body))
+        return contacts
+
+    def _evaluate_task(self):
+        red = self.red_cube.get_pose().to_transformation_matrix()
+        green = self.green_cube.get_pose().to_transformation_matrix()
+        contacts = self._contact_pairs()
+        cubes = {self.red_cube, self.green_cube}
+        held = any(pair & cubes and pair - cubes - {self.tabletop.ground} for pair in contacts)
         placed, metrics = self._placement(red, green, contacts)
+        stable = metrics.get("stable")
+        if stable is None:
+            stable = all(np.linalg.norm(body.linear_velocity) < 0.02 and
+                         np.linalg.norm(body.angular_velocity) < 0.5
+                         for body in (self.red_body, self.green_body))
         qualifies = placed and (not self.requires_settled_release or (stable and not held))
         self._success_streak = self._success_streak + 1 if qualifies else 0
         return dict(metrics, success=self._success_streak >= self.task_config.success_hold_steps,

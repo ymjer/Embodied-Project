@@ -15,6 +15,9 @@ def check_demonstration(env):
             metrics = info["task_metrics"]
             clearance = (f"clearance_cm={100 * metrics['cube_bottom_height_m']:.2f} "
                          if "cube_bottom_height_m" in metrics else "")
+            if "peak_toss_gap_m" in metrics:
+                clearance = (f"peak_gap_mm={1000 * metrics['peak_toss_gap_m']:.1f} "
+                             f"air_time_s={metrics['air_time_s']:.3f} ")
             print(f"task={env.unwrapped.task_id} seed={seed} steps={info['elapsed_steps']} reward={reward} "
                   f"{clearance}hold_steps={metrics['success_streak']}")
             return

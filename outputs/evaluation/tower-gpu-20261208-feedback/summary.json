@@ -1,0 +1,83 @@
+{
+  "planned": 1536,
+  "completed": 1536,
+  "errors": 0,
+  "interrupted": 0,
+  "pending": 0,
+  "by_case": [
+    {
+      "task": "tower",
+      "case": "normal",
+      "successes": 390,
+      "completed": 512,
+      "errors": 0,
+      "interrupted": 0,
+      "success_rate": 0.76171875,
+      "paired": 0,
+      "baseline_success_to_failure": 0
+    },
+    {
+      "task": "tower",
+      "case": "strong",
+      "successes": 379,
+      "completed": 512,
+      "errors": 0,
+      "interrupted": 0,
+      "success_rate": 0.740234375,
+      "paired": 0,
+      "baseline_success_to_failure": 0
+    },
+    {
+      "task": "tower",
+      "case": "strong_near",
+      "successes": 184,
+      "completed": 512,
+      "errors": 0,
+      "interrupted": 0,
+      "success_rate": 0.359375,
+      "paired": 0,
+      "baseline_success_to_failure": 0
+    }
+  ],
+  "by_region": [
+    {
+      "task": "tower",
+      "case": "normal",
+      "cell": [
+        0,
+        0
+      ],
+      "completed": 512,
+      "successes": 390,
+      "errors": 0,
+      "interrupted": 0,
+      "max_cube_bottom_height_m": null
+    },
+    {
+      "task": "tower",
+      "case": "strong",
+      "cell": [
+        0,
+        0
+      ],
+      "completed": 512,
+      "successes": 379,
+      "errors": 0,
+      "interrupted": 0,
+      "max_cube_bottom_height_m": null
+    },
+    {
+      "task": "tower",
+      "case": "strong_near",
+      "cell": [
+        0,
+        0
+      ],
+      "completed": 512,
+      "successes": 184,
+      "errors": 0,
+      "interrupted": 0,
+      "max_cube_bottom_height_m": null
+    }
+  ]
+}

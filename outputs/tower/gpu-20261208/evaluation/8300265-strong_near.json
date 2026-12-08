@@ -1,0 +1,23 @@
+{
+  "plan": "56414190ea639ce5de2adf316029b8af54bb43e64824942612e3477e47e3194e",
+  "seed": 8300265,
+  "domain": 2,
+  "base": {
+    "grip": false,
+    "lift": false,
+    "flight": false,
+    "success": false,
+    "steps": 84,
+    "reason": "broken_stack",
+    "choice": null
+  },
+  "feedback": {
+    "grip": false,
+    "lift": false,
+    "flight": false,
+    "success": false,
+    "steps": 84,
+    "reason": "broken_stack",
+    "choice": null
+  }
+}

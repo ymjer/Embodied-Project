@@ -14,6 +14,10 @@ def digest(path):
     return h.hexdigest()
 
 
+def fingerprint(data):
+    return sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
 def manifest(root=PROJECT_ROOT):
     return json.loads((Path(root) / "models/release.json").read_bytes())
 

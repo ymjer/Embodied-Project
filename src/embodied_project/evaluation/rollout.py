@@ -32,14 +32,15 @@ def play_episode(env, policy, seed, *, options=None, transform=None, observe=Non
         action = policy(policy_input(obs) if policy_input else obs)
         obs, reward, terminated, truncated, info = env.step(actuate(action) if actuate is not None else action)
         control_failure = getattr(policy, "diagnostics", {}).get("control_failure")
-        terminated = terminated or bool(control_failure)
+        terminated = terminated or bool(control_failure or info["task_metrics"].get("failure_reason"))
         transition = {"commanded_action": action, "reward": reward,
                       "terminated": terminated, "truncated": truncated}
         if control_failure:
             transition["control_failure"] = control_failure
         step += 1
     success = bool(info["task_metrics"]["success"])
-    reason = "success" if success else control_failure or ("time_limit" if truncated else "terminated")
+    reason = "success" if success else control_failure or info["task_metrics"].get("failure_reason") or (
+        "time_limit" if truncated else "terminated")
     return EpisodeResult(seed, success, step, reason)
 
 
