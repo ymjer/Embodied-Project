@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+course/robot_console/outputs/
 # Publish the course release and the reviewed Tower comparison.
 outputs/*
 !outputs/evaluation/

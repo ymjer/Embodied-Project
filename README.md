@@ -19,7 +19,7 @@ uv run --no-sync python -m embodied_project.workbench --open
 
 [Tower 独立评测](http://127.0.0.1:8765/#results/e~tower-gpu-20261208-feedback)在同一工作台展示已发布基线和反馈候选的逐种子对照、分条件成功率和本机双视角回放。
 
-课程页从终评索引选取已发布的正常报告。评测复盘和轨迹库共用每次运行的配置、权重指纹和逐局观测记录。复测从原报告发起，进度在新报告内更新。训练与独立评测的命令见[复现说明](docs/final-solution.md#从发布权重复现结果)。
+课程页从终评索引选取已发布的正常报告。评测复盘和轨迹库共用每次运行的配置、权重指纹和逐局观测记录。复测从原报告发起，进度在新报告内更新。训练与独立评测的命令见[复现说明](docs/final-solution.md#从发布权重复现结果)；实机上机步骤见[真机最简操作手册](course/robot_console/QUICKSTART.md)与[控制台对接说明](docs/realworld-console.md)。
 
 ## 目录
 

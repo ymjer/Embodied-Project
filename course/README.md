@@ -7,6 +7,7 @@
 | 官方 SAPIEN 前视示例、腕部装配示例 | [front_camera.py](track1_details/track1_reference_scripts/scripts/front_camera.py)、[robot.py](track1_details/track1_reference_scripts/scripts/robot.py) |
 | 原始实拍、示例渲染 | [前视实拍](track1_details/track1_reference_scripts/examples/front_camera.png)、[仿真示例画面](track1_details/track1_reference_scripts/examples/camera_view.png) |
 | 棋盘格照片、关节标定示例与其余脚本 | [官方参考包索引](track1_details/track1_reference_scripts/README.md) |
+| 真机交互控制台与本项目提交策略入口 | [最简操作手册](robot_console/QUICKSTART.md)、[dummy_eval.py](robot_console/dummy_eval.py)、[详细对接说明](../docs/realworld-console.md) |
 
 公告 §4.2 要求右臂从指定区域抓起边长 3 cm 的红方块，举至离桌至少 5 cm。环境要支持可复现的重置、步进和成功判定。报告评测结果时，须运行多个种子、报告成功率并给出代表性成功与失败案例。项目的种子 0 键盘演示用于体验和功能验证。
 
