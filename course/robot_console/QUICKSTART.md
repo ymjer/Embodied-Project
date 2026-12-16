@@ -8,7 +8,7 @@
 
 ```bash
 git lfs pull
-python -m pip install "numpy>=1.26,<2" pyyaml opencv-python-headless Pillow av torch torchvision
+python -m pip install "numpy>=1.26,<2" pyyaml "opencv-python-headless>=4.8,<5" Pillow av torch torchvision
 python course/robot_console/dummy_eval.py --task all
 ```
 

@@ -52,6 +52,9 @@ python course/robot_console/scripts/robot_console.py course/robot_console/dummy_
 | --- | --- |
 | 任务动态路由 | `policy_adapter.py` 初始化仅区分 `single_arm` 与 `dual_arm`；`DummyPolicy` 根据 `observation["prompt"]` 自动路由到 `lift`、`stack` 或 `sort` 发布策略，并在初始化阶段完成网络预热，避免首帧推理卡顿。 |
 | 双单位制与编码器跨度自适应 | 同时兼容控制台默认的 `--normalized`（`[-100, 100]` + 夹爪 `%`）与 `--no-normalized`（角度 `°` + 夹爪 `%`）。在归一化模式下自动接入控制台 `set_normalized_scales` 传入的现场从臂编码器跨度，并按控制台限位裁剪避免越界告警。 |
-| `EMBODIED_RIGHT_CALIBRATION`、`EMBODIED_LEFT_CALIBRATION` | 可选。若现场机械臂重新做过 LeRobot 标定，可将其指向本机保存的 LeRobot 标定 JSON（通常位于 `~/.cache/huggingface/lerobot/calibration/robots/so_follower/<id>.json`），桥接层会直接按现场 `range_min` / `range_max` / `drive_mode` 精确换算全部 6 个关节（含夹爪）。 |
+| `EMBODIED_RIGHT_CALIBRATION`、`EMBODIED_LEFT_CALIBRATION` | 可选。若显式指定 LeRobot 标定 JSON，桥接层会按该文件换算对应臂全部 6 个关节；未显式指定时，若本机 `~/.cache/huggingface/lerobot/calibration/robots/so_follower/` 存在实测标定（如 `so101_rf.json` / `so101_lf.json`），默认自动启用（右臂仅采用实测夹爪第 6 关节，左臂采用全 6 关节），可设 `EMBODIED_AUTO_LEROBOT_CAL=0` 关闭。 |
+| `EMBODIED_GRIPPER_SQUEEZE_RAD`、`EMBODIED_LEFT_GRIPPER_SQUEEZE_RAD` | 闭合阶段（`< 0.45 rad`）平滑叠加的额外夹紧余量，默认右臂 `0.22 rad`、左臂 `0.30 rad`，不影响张开与松爪；设为 `0` 可关闭。 |
+| `EMBODIED_STACK_USE_LIFT_GRASP`、`EMBODIED_STACK_Z_EXTRA_M` | 默认开启（`1`）。Stack 实机抓取复用 Lift 控制器，开局前 3 帧中位数定位绿块后按同坐标系 IK 顶放并锁定手腕必释放（默认顶面余量 `0.003 m`）；设为 `0` 可回退原始 Stack 精放策略。 |
+| `EMBODIED_SORT_DIRECT` | 默认开启（`1`）。Sort 实机端关闭易在真实腕视上误判的 `pickup_guard`、`fast_handoff` 与 `guarded_stages`，按右臂→左臂顺序完整执行分拣；设为 `0` 可回退仿真门控。 |
 | `EMBODIED_DEVICE` | 默认自动检测 `cuda`，无 GPU 时回退 `cpu`；可显式设为 `cpu` 或 `cuda`。 |
 | `EMBODIED_PACE_30HZ` | 默认开启（`1`）。策略内部控制律按 `20 Hz` 设计，而控制台按 `30 Hz` 循环；开启后在快速推理步自动输出带中点插值的 2 帧短序列（`2:3` 节拍对齐至真实时间 `20 Hz`），若 CPU 视觉步耗时已达 `50 ms` 则单帧直出，不叠加额外延迟。 |

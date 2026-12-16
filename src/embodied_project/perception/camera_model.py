@@ -30,10 +30,27 @@ def front_sensor_map(width: int, height: int) -> np.ndarray:
     dist = np.array([-0.735413911, 0.949258417, 0.000189059234, -0.00200351391, -0.864150312])
 
     def undistort(points):
-        return cv2.undistortPointsIter(
-            points.reshape(-1, 1, 2), np.eye(3), dist, None, None,
-            (cv2.TERM_CRITERIA_COUNT | cv2.TERM_CRITERIA_EPS, 30, 1e-10),
-        ).reshape(points.shape)
+        if hasattr(cv2, "undistortPointsIter"):
+            return cv2.undistortPointsIter(
+                points.reshape(-1, 1, 2), np.eye(3), dist, None, None,
+                (cv2.TERM_CRITERIA_COUNT | cv2.TERM_CRITERIA_EPS, 30, 1e-10),
+            ).reshape(points.shape)
+        # OpenCV 5 removed undistortPointsIter; run the same Brown-Conrady fixed-point inversion.
+        k1, k2, p1, p2, k3 = dist
+        x0, y0 = points[..., 0], points[..., 1]
+        x, y = x0.copy(), y0.copy()
+        for _ in range(30):
+            r2 = x * x + y * y
+            icdist = 1.0 / (1.0 + ((k3 * r2 + k2) * r2 + k1) * r2)
+            dx = 2.0 * p1 * x * y + p2 * (r2 + 2.0 * x * x)
+            dy = p1 * (r2 + 2.0 * y * y) + 2.0 * p2 * x * y
+            nx = (x0 - dx) * icdist
+            ny = (y0 - dy) * icdist
+            if max(float(np.max(np.abs(nx - x))), float(np.max(np.abs(ny - y)))) < 1e-10:
+                x, y = nx, ny
+                break
+            x, y = nx, ny
+        return np.stack((x, y), axis=-1)
 
     # The course radial polynomial turns back at large radii. Continue the
     # last reliable ray slope into the corners to avoid folding the image.

@@ -13,7 +13,9 @@ from embodied_project.data.adapters import JointCalibration
 from embodied_project.deployment.console import (
     ConsolePolicyConfig,
     ConsolePolicyRunner,
+    _LiftGraspStackController,
     adapt_calibration,
+    apply_gripper_squeeze,
     clamp_console_targets,
     lerobot_arm_calibration,
     load_arm_or_task_calibration,
@@ -41,7 +43,8 @@ def _load_console_modules(monkeypatch):
     return rc, csim
 
 
-def test_lerobot_calibration_matches_nominal_sim_configs():
+def test_lerobot_calibration_matches_nominal_sim_configs(monkeypatch):
+    monkeypatch.setenv("EMBODIED_AUTO_LEROBOT_CAL", "0")
     ref_dir = PROJECT_ROOT / "course/track1_details/track1_reference_scripts/calibration/robot_joints"
     right_json = json.loads((ref_dir / "eai-robot-right-follower-arm.json").read_text(encoding="utf-8"))
     scale_r, offset_r = lerobot_arm_calibration(right_json)
@@ -130,15 +133,23 @@ def test_policy_adapter_and_pacing_across_tasks(monkeypatch):
                 assert act.shape == (width,) and np.isfinite(act).all()
 
 
+def _is_real_mp4(path: Path) -> bool:
+    return path.is_file() and path.stat().st_size > 1024 and not path.read_bytes()[:40].startswith(
+        b"version https://git-lfs.github.com/spec/v1"
+    )
+
+
 def test_headless_console_simulation_check_and_short_run(monkeypatch):
     rc, csim = _load_console_modules(monkeypatch)
     monkeypatch.setattr(rc, "TASK_RUN_SECONDS", 0.35)
     recordings = PROJECT_ROOT / "datasets" / "eai"
-    if not (recordings / "lift/videos/observation.images.front/chunk-000/file-000.mp4").is_file():
+    if _is_real_mp4(recordings / "lift/videos/observation.images.front/chunk-000/file-000.mp4"):
+        tasks = ("lift", "stack", "sort")
+    elif _is_real_mp4(CONSOLE_ROOT / "data/eai/lift/videos/observation.images.front/chunk-000/file-000.mp4"):
         recordings = CONSOLE_ROOT / "data" / "eai"
         tasks = ("lift",)
     else:
-        tasks = ("lift", "stack", "sort")
+        pytest.skip("LFS simulation videos are not fetched in this checkout")
 
     for task_name in tasks:
         sim = csim.ConsoleSimulation(recordings)
@@ -150,3 +161,120 @@ def test_headless_console_simulation_check_and_short_run(monkeypatch):
         assert rc.run_headless(ctrl, "run", task_name) == 0
         for av in ctrl.action_values.values():
             assert np.isfinite(av.raw).all() and np.allclose(av.raw, av.limited, atol=1e-4)
+
+
+def test_auto_lerobot_calibration_discovery(tmp_path, monkeypatch):
+    ref_dir = PROJECT_ROOT / "course/track1_details/track1_reference_scripts/calibration/robot_joints"
+    rf = json.loads((ref_dir / "eai-robot-right-follower-arm.json").read_text(encoding="utf-8"))
+    lf = json.loads((ref_dir / "eai-robot-bi-follower_left.json").read_text(encoding="utf-8"))
+    rf["gripper"]["range_min"] = 1799
+    rf["gripper"]["range_max"] = 3529
+    rf["shoulder_pan"]["range_min"] = 700
+    lf["shoulder_pan"]["range_min"] = 762
+    lf["shoulder_pan"]["range_max"] = 3317
+    (tmp_path / "so101_rf.json").write_text(json.dumps(rf), encoding="utf-8")
+    (tmp_path / "so101_lf.json").write_text(json.dumps(lf), encoding="utf-8")
+
+    monkeypatch.setenv("EMBODIED_AUTO_LEROBOT_CAL", "1")
+    nominal_sort = JointCalibration.from_file(PROJECT_ROOT / "configs/calibration/sort-sim-nominal.json", TASKS["sort"])
+    auto_sort = load_arm_or_task_calibration("sort", root=PROJECT_ROOT, lerobot_cal_dir=tmp_path)
+
+    # Left arm adopts all 6 joints from so101_lf.json
+    lf_scale, lf_offset = lerobot_arm_calibration(lf)
+    np.testing.assert_allclose(auto_sort.scale[:6], lf_scale, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(auto_sort.offset[:6], lf_offset, rtol=0, atol=1e-12)
+
+    # Right arm preserves nominal joints 0..4 and adopts live gripper (joint 5)
+    rf_scale, rf_offset = lerobot_arm_calibration(rf)
+    np.testing.assert_allclose(auto_sort.scale[6:11], nominal_sort.scale[6:11], rtol=0, atol=1e-12)
+    np.testing.assert_allclose(auto_sort.offset[6:11], nominal_sort.offset[6:11], rtol=0, atol=1e-12)
+    np.testing.assert_allclose(auto_sort.scale[11], rf_scale[5], rtol=0, atol=1e-12)
+    np.testing.assert_allclose(auto_sort.offset[11], rf_offset[5], rtol=0, atol=1e-12)
+
+    # Env flag cleanly disables auto-discovery
+    monkeypatch.setenv("EMBODIED_AUTO_LEROBOT_CAL", "0")
+    disabled = load_arm_or_task_calibration("sort", root=PROJECT_ROOT, lerobot_cal_dir=tmp_path)
+    np.testing.assert_allclose(disabled.scale, nominal_sort.scale, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(disabled.offset, nominal_sort.offset, rtol=0, atol=1e-12)
+
+
+def test_apply_gripper_squeeze_smooth_ramp():
+    cmd_open = np.array([[0, 0, 0, 0, 0, 0.95], [0, 0, 0, 0, 0, 0.78]], dtype=np.float32)
+    out_open = apply_gripper_squeeze(cmd_open, [0, 1], right_squeeze_rad=0.22, left_squeeze_rad=0.30)
+    np.testing.assert_allclose(out_open, cmd_open, atol=1e-6)
+
+    cmd_close = np.array([[0, 0, 0, 0, 0, 0.09], [0, 0, 0, 0, 0, 0.09]], dtype=np.float32)
+    out_close = apply_gripper_squeeze(cmd_close, [0, 1], right_squeeze_rad=0.22, left_squeeze_rad=0.30)
+    np.testing.assert_allclose(out_close[0, 5], 0.09 - 0.30, atol=1e-6)
+    np.testing.assert_allclose(out_close[1, 5], 0.09 - 0.22, atol=1e-6)
+
+    cmd_mid = np.array([[0, 0, 0, 0, 0, 0.325], [0, 0, 0, 0, 0, 0.325]], dtype=np.float32)
+    out_mid = apply_gripper_squeeze(cmd_mid, [0, 1], right_squeeze_rad=0.22, left_squeeze_rad=0.30)
+    np.testing.assert_allclose(out_mid[0, 5], 0.325 - 0.15, atol=1e-6)
+    np.testing.assert_allclose(out_mid[1, 5], 0.325 - 0.11, atol=1e-6)
+
+
+def test_real_robot_stack_and_sort_controller_modes(monkeypatch):
+    monkeypatch.setenv("EMBODIED_AUTO_LEROBOT_CAL", "0")
+    monkeypatch.setenv("EMBODIED_STACK_USE_LIFT_GRASP", "1")
+    monkeypatch.setenv("EMBODIED_SORT_DIRECT", "1")
+    frame = np.zeros((480, 640, 3), dtype=np.uint8)
+
+    # Stack reuses Lift grasp and guarantees release transition
+    stack_runner = ConsolePolicyRunner(ConsolePolicyConfig(policy_type="single_arm", device="cpu"), root=PROJECT_ROOT)
+    stack_runner.reset()
+    stack_runner.enable_normalized()
+    obs_stack = {
+        "images": {"front": frame, "wrist": frame},
+        "state": {"right_arm": np.array([3.14, -93.87, 92.35, 71.37, 3.92, 22.72], dtype=np.float32)},
+        "prompt": "stack the red cube on the green cube",
+    }
+    first = stack_runner.get_action(obs_stack)
+    assert first.shape == (1, 6) and np.isfinite(first).all()
+    assert type(stack_runner._controller).__name__ == "_LiftGraspStackController"
+    # Drive placement moves directly to verify wrist-steady open & retreat
+    ctrl = stack_runner._controller
+    ctrl._green_xy = np.array([0.226, -0.179], dtype=np.float64)
+    ctrl._plan_place(ctrl._last_cmd[1].copy(), {"images": {"front": frame}})
+    ctrl._stage = "place"
+    seen = []
+    open_wrist_poses = []
+    for _ in range(110):
+        st = ctrl._stage
+        mv = ctrl._place_moves[ctrl._place_idx][0] if st == "place" and ctrl._place_idx < len(ctrl._place_moves) else st
+        cmd = ctrl({"joint_position": np.zeros((2, 6), dtype=np.float32), "images": {"front": frame, "right_wrist": frame}})
+        if not seen or seen[-1] != mv:
+            seen.append(mv)
+        if mv == "open":
+            open_wrist_poses.append(cmd[1, :5].copy())
+    assert seen[:5] == ["carry", "lower", "open", "retreat", "hold"]
+    assert all(np.allclose(p, open_wrist_poses[0], atol=1e-6) for p in open_wrist_poses)
+    assert cmd[1, 5] >= 0.94
+
+    # Sort direct mode disables sim-only pickup_guard, fast_handoff, and guarded_stages
+    sort_runner = ConsolePolicyRunner(ConsolePolicyConfig(policy_type="dual_arm", device="cpu"), root=PROJECT_ROOT)
+    assert sort_runner._controller.pickup_guard is None
+    assert sort_runner._controller.planner.fast_handoff is False
+    assert sort_runner._controller.planner.guarded_stages is False
+
+    # Disabling EMBODIED_SORT_DIRECT restores original controller cleanly without cache collision
+    monkeypatch.setenv("EMBODIED_SORT_DIRECT", "0")
+    sort_orig = ConsolePolicyRunner(ConsolePolicyConfig(policy_type="dual_arm", device="cpu"), root=PROJECT_ROOT)
+    assert sort_orig._controller.pickup_guard is not None
+    assert sort_orig._controller.planner.fast_handoff is True
+    assert sort_orig._controller.planner.guarded_stages is True
+
+
+def test_release_files_match_manifest_and_git_index_without_lfs():
+    import hashlib
+    import subprocess
+
+    rel = json.loads((PROJECT_ROOT / "models/release.json").read_text(encoding="utf-8"))
+    for name, expected in rel["files"].items():
+        data = (PROJECT_ROOT / name).read_bytes()
+        assert not data.startswith(b"version https://git-lfs.github.com/spec/v1"), f"LFS pointer: {name}"
+        assert hashlib.sha256(data).hexdigest() == expected, f"Working tree SHA256 mismatch: {name}"
+    if (PROJECT_ROOT / ".git").exists():
+        for name, expected in rel["files"].items():
+            blob = subprocess.check_output(["git", "show", f":{name}"], cwd=PROJECT_ROOT)
+            assert hashlib.sha256(blob).hexdigest() == expected, f"Git index SHA256 mismatch (line endings?): {name}"

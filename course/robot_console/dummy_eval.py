@@ -30,7 +30,12 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from embodied_project.deployment.console import ConsolePolicyConfig, ConsolePolicyRunner  # noqa: E402
+import importlib  # noqa: E402
+import embodied_project.deployment.console as _console_mod  # noqa: E402
+
+_console_mod = importlib.reload(_console_mod)
+ConsolePolicyConfig = _console_mod.ConsolePolicyConfig
+ConsolePolicyRunner = _console_mod.ConsolePolicyRunner
 
 TASK_PROMPTS = {
     "lift": "lift the cube",
